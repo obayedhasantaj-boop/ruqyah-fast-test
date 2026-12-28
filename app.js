@@ -107,12 +107,11 @@ function drawTabs(){document.body.classList.toggle('st0',step===0);
 }
 function intro(){
   card.innerHTML=banner('intro',true)+`<div id="pA"><h2>আসসালামু আলাইকুম</h2>
-  <ol class="steps"><li>${ICO('phone')}<span>নাম, নম্বর ও পিন</span></li><li>${ICO('grid')}<span>টেস্ট বাছুন</span></li><li>${ICO('chart')}<span>ফলাফল</span></li></ol>
+  <ol class="steps"><li>${ICO('phone')}<span>নাম, নম্বর ও পাসওয়ার্ড</span></li><li>${ICO('grid')}<span>টেস্ট বাছুন</span></li><li>${ICO('chart')}<span>ফলাফল</span></li></ol>
   ${COL.on?`<div class="lf">
-   <label class="fi">${ICO('self')}<span><b>আপনার নাম</b><input id="f-name" autocomplete="name" placeholder="নাম লিখুন" value="${esc(P.name)}"></span></label>
-   <label class="fi">${ICO('phone')}<span><b>WhatsApp নম্বর</b><input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" value="${esc(P.phone)}"></span></label>
-   <label class="fi">${ICO('lock')}<span><b>৪ সংখ্যার পিন</b><input id="f-pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="4" placeholder="• • • •"></span></label>
-   <p class="hint">${ICO('info')}<span>প্রথমবার? যেকোনো ৪টি সংখ্যা দিয়ে পিন বানান, মনে রাখুন।</span></p>
+   <label class="fi">${ICO('self')}<input id="f-name" autocomplete="name" placeholder="Name" aria-label="Name" value="${esc(P.name)}"></label>
+   <label class="fi">${ICO('phone')}<input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="WhatsApp Number" aria-label="WhatsApp Number" value="${esc(P.phone)}"></label>
+   <label class="fi">${ICO('lock')}<input id="f-pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" maxlength="4" placeholder="Password" aria-label="Password"></label>
    <label class="ck"><input type="checkbox" id="f-ok" ${P.ok?'checked':''}><span>${esc(COL.notice||'আমি রাজি যে আমার উত্তর ও ফলাফল রুকইয়াহ টিম দেখতে পারবে এবং WhatsApp-এ আমার সাথে যোগাযোগ করতে পারবে।')}</span></label>
    <a class="pv" href="privacy.html" target="_blank" rel="noopener">প্রাইভেসি নোটিস</a>
   </div>`:''}
@@ -133,12 +132,12 @@ function intro(){
     const nm=document.getElementById('f-name').value.trim().replace(/\s+/g,' '),ph=normPhone(document.getElementById('f-phone').value),pin=document.getElementById('f-pin').value.trim();
     if(nm.length<2){w.textContent='আপনার নাম লিখুন।';document.getElementById('f-name').focus();return}
     if(!ph){w.textContent='সঠিক WhatsApp নম্বর লিখুন (যেমন 017XXXXXXXX)।';document.getElementById('f-phone').focus();return}
-    if(!/^\d{4}$/.test(pin)){w.textContent='৪ সংখ্যার পিন দিন।';document.getElementById('f-pin').focus();return}
+    if(!/^\d{4}$/.test(pin)){w.textContent='৪ সংখ্যার পাসওয়ার্ড দিন।';document.getElementById('f-pin').focus();return}
     if(!document.getElementById('f-ok').checked){w.textContent='শুরু করতে সম্মতির ঘরে টিক দিন।';return}
     const acc=accGet(),h=await pinHash(ph,pin);
-    if(acc[ph]&&acc[ph]!==h&&!force){w.textContent='পিন মেলেনি। আবার চেষ্টা করুন।';
-      rst.innerHTML=`<button type="button" class="lnk" id="fg">পিন ভুলে গেছেন?</button>`;
-      document.getElementById('fg').onclick=()=>{rst.innerHTML=`<div class="note warnbox">এই ফোনে নতুন পিন বানালে এই নম্বরের আগের উত্তর ও ফলাফল এই ফোন থেকে মুছে যাবে।<button type="button" class="btn g wide" id="fgy">ঠিক আছে, নতুন পিন বানাই</button></div>`;
+    if(acc[ph]&&acc[ph]!==h&&!force){w.textContent='পাসওয়ার্ড মেলেনি। আবার চেষ্টা করুন।';
+      rst.innerHTML=`<button type="button" class="lnk" id="fg">পাসওয়ার্ড ভুলে গেছেন?</button>`;
+      document.getElementById('fg').onclick=()=>{rst.innerHTML=`<div class="note warnbox">এই ফোনে নতুন পাসওয়ার্ড বানালে এই নম্বরের আগের উত্তর ও ফলাফল এই ফোন থেকে মুছে যাবে।<button type="button" class="btn g wide" id="fgy">ঠিক আছে, নতুন পাসওয়ার্ড বানাই</button></div>`;
         document.getElementById('fgy').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.endsWith(':'+ph)).forEach(k=>localStorage.removeItem(k))}catch(e){}enter(true)}};
       return}
     const isNew=!acc[ph];acc[ph]=h;accSet(acc);rst.innerHTML='';
@@ -146,7 +145,7 @@ function intro(){
     if(isNew)send('lead',{name:nm,phone:ph,test:T.name});
     if(wantStart){applyOnly();go(1)}else showB()};
   document.getElementById('go1').onclick=()=>{if(COL.on)enter(false);else showB()};
-  card.querySelectorAll('#f-pin').forEach(e=>e.onkeydown=ev=>{if(ev.key==='Enter')enter(false)});
+  card.querySelectorAll('#f-pin').forEach(e=>{e.onkeydown=ev=>{if(ev.key==='Enter')enter(false)};e.oninput=()=>{const v=e.value.replace(/\D/g,'').slice(0,4);if(v!==e.value)e.value=v}});
   if(P.in)showB();
   const sheet=document.getElementById('sheet');
   const start=(name,href,k)=>{if(name===T.name){if(k)A._only=[k];else delete A._only;sheet.classList.add('hide');go(1)}
