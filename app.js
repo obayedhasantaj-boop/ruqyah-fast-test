@@ -33,6 +33,7 @@ function load(){for(const k in A)delete A[k];for(const k in D)delete D[k];step=0
 function save(){try{localStorage.setItem(skey(),JSON.stringify({A,D,step,sent:P.sent}));localStorage.setItem('ruqyah-person',JSON.stringify({name:P.name,phone:P.phone,in:P.in}))}catch(e){}}
 if(P.in)load();
 const HS=new URLSearchParams(location.hash.slice(1)),wantStart=HS.has('start'),wantOnly=HS.get('only');
+if(HS.has('new')&&P.in){for(const k in A)delete A[k];for(const k in D)delete D[k];step=0;P.sent=false}
 function applyOnly(){const nv=wantOnly&&RES.some(r=>r.k===wantOnly)?[wantOnly]:null;
   if(JSON.stringify(nv)!==JSON.stringify(ONLY())){if(nv)A._only=nv;else delete A._only;return true}return false}
 if(wantStart&&P.in){if(applyOnly()||step===0)step=1}
@@ -44,6 +45,17 @@ async function pinHash(ph,pin){const s=ph+':'+pin+':ruqyah-fast-test';
   catch(e){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return 'f'+h.toString(16)}}
 const accGet=()=>{try{return JSON.parse(localStorage.getItem('ruqyah-acc')||'{}')}catch(e){return {}}};
 const accSet=a=>{try{localStorage.setItem('ruqyah-acc',JSON.stringify(a))}catch(e){}};
+// ---- ফলো-আপ: এই ফোনে টেস্টের ইতিহাস; ৭ ও ৩০ দিন পর "কেমন আছেন?" ----
+const FU=CONFIG.followup||{days:[7,30]},DAY=864e5,wantFU=HS.has('fu');
+const hkey=()=>'ruqyah-hist:'+P.phone;
+function histGet(){try{return JSON.parse(localStorage.getItem(hkey())||'[]')}catch(e){return []}}
+function histSet(h){try{localStorage.setItem(hkey(),JSON.stringify(h.slice(-30)))}catch(e){}}
+function fuDue(force){const now=Date.now(),days=[...FU.days].sort((a,b)=>b-a);
+  for(const x of histGet().slice().reverse()){const age=now-x.d;
+    for(const dd of days)if(!x.fu[dd]&&age>=dd*DAY&&age<dd*3*DAY)return {x,dd};
+    if(force&&age>=3*DAY&&!Object.keys(x.fu).length)return {x,dd:Math.round(age/DAY)}}
+  return null}
+async function uid(ph){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ph+':ruqyah-connect'));return 'u'+[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}catch(e){return ''}}
 function send(form,data){try{fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':form,...data}).toString()}).catch(()=>{})}catch(e){}}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=null,recId=null;
@@ -105,6 +117,23 @@ function drawTabs(){document.body.classList.toggle('st0',step===0);
   prog.style.width=(step/(V().length+1)*100)+'%';
   const on=tabs.querySelector('.on');if(on)on.scrollIntoView({block:'nearest',inline:'center'});
 }
+function drawFU(){const box=document.getElementById('fu');if(!box||!P.phone)return;
+  let hid=false;try{hid=sessionStorage.getItem('fu-later')==='1'}catch(e){}
+  const due=fuDue(wantFU);if(!due||(hid&&!wantFU)){box.innerHTML='';return}
+  const {x,dd}=due,ago=Math.max(1,Math.round((Date.now()-x.d)/DAY)),pick={};
+  const grp=(k,q,o)=>`<p class="fq">${q}</p><div class="fo" data-k="${k}">`+o.map(v=>`<button type="button" class="fb" data-v="${v}">${v}</button>`).join('')+'</div>';
+  box.innerHTML=`<div class="fu">${ICO('chart')}<div class="fub"><h3>কেমন আছেন?</h3>
+   <p>${bn(ago)} দিন আগে <b>${esc(x.ask)}</b> দিয়েছিলেন (আইডি ${esc(x.pid)})।${x.tp?` তখন সবচেয়ে বেশি ছিল ${esc(x.top)} ${bn(x.tp)}%।`:''}</p>
+   ${grp('feel','এখন কেমন আছেন?',['ভালো','একটু ভালো','আগের মতো','খারাপ'])}
+   ${grp('raqi','এর মধ্যে রুকইয়াহ করেছেন?',['রাকির কাছে','নিজে নিজে','করিনি'])}
+   <p class="warn" id="fuw"></p><button type="button" class="btn p wide" id="fuGo">জানিয়ে দিন</button><button type="button" class="lnk" id="fuL">পরে জানাব</button></div></div>`;
+  box.querySelectorAll('.fb').forEach(b=>b.onclick=()=>{const k=b.parentNode.dataset.k;pick[k]=b.dataset.v;b.parentNode.querySelectorAll('.fb').forEach(y=>y.classList.toggle('on',y===b))});
+  document.getElementById('fuL').onclick=()=>{try{sessionStorage.setItem('fu-later','1')}catch(e){}box.innerHTML=''};
+  document.getElementById('fuGo').onclick=()=>{if(!pick.feel||!pick.raqi){document.getElementById('fuw').textContent='দুটো প্রশ্নেরই উত্তর বাছুন।';return}
+    send('followup',{pid:x.pid,test:x.t,day:String(dd),feel:pick.feel,raqi:pick.raqi,name:P.name,phone:P.phone});
+    const h=histGet(),y=h.find(z=>z.pid===x.pid);if(y){FU.days.forEach(d=>{if(d<=dd&&!y.fu[d])y.fu[d]=d===dd?pick.feel:'-'});if(!y.fu[dd])y.fu[dd]=pick.feel;histSet(h)}
+    box.innerHTML=`<div class="fu ok">${ICO('chart')}<div class="fub"><h3>জাযাকাল্লাহু খাইরান</h3><p>আপনার উত্তর রুকইয়াহ টিমের কাছে পৌঁছেছে। আবার টেস্ট দিলে আগের ফলাফলের সাথে মিলিয়ে দেখাবে কতটা বদলেছে।</p>
+     <a class="btn p wide" href="${esc(x.href)}#start&new=1${x.only?'&only='+esc(x.only):''}">আবার টেস্ট দিয়ে মিলিয়ে দেখুন</a></div></div>`}}
 function intro(){
   card.innerHTML=banner('intro',true)+`<div id="pA"><h2>আসসালামু আলাইকুম</h2>
   <ol class="steps"><li>${ICO('phone')}<span>নাম, নম্বর ও পাসওয়ার্ড</span></li><li>${ICO('grid')}<span>টেস্ট বাছুন</span></li><li>${ICO('chart')}<span>ফলাফল</span></li></ol>
@@ -120,12 +149,13 @@ function intro(){
   <p class="disc">${ICO('info')}<span>এটি প্রাথমিক ধারণা, নিশ্চিত রোগনির্ণয় নয়। ডাক্তারের চিকিৎসাও চালিয়ে যান।</span></p>
   </div><div id="pB" class="hide">
   ${COL.on?`<div class="who">${ICO('phone')}<span id="whoN"></span><button type="button" class="lnk" id="out">লগ আউট</button></div>`:''}
+  <div id="fu"></div>
   <h2 class="chh">কোন টেস্ট করবেন?</h2>
   <div class="grid">${CH.map((c,i)=>c.soon?`<div class="tile soon" aria-disabled="true">${ICO('soon')}<b>${esc(c.label)}</b><small>শীঘ্রই</small></div>`:`<button type="button" class="tile" data-i="${i}" style="--tc:${c.c||'#0f5a46'}">${ICO(c.icon||c.name)}<b>${esc(c.label)}</b></button>`).join('')}</div>
   </div><div id="sheet" class="sheet hide"></div>`;
   bindAds();
   const showB=()=>{const n=document.getElementById('whoN');if(n)n.textContent=(P.name?P.name+' · ':'')+P.phone;
-    document.getElementById('pA').classList.add('hide');document.getElementById('pB').classList.remove('hide');window.scrollTo({top:0})};
+    document.getElementById('pA').classList.add('hide');document.getElementById('pB').classList.remove('hide');window.scrollTo({top:0});drawFU()};
   const out=document.getElementById('out');if(out)out.onclick=()=>{P.in=false;P.ok=false;save();for(const k in A)delete A[k];for(const k in D)delete D[k];step=0;intro();drawTabs()};
   const w=document.getElementById('wn'),rst=document.getElementById('rst');
   const enter=async(force)=>{w.textContent='';
@@ -325,8 +355,10 @@ function result(){
   if(notes.length)txt+='\n\nবিবরণ:\n'+notes.join('\n');
   if(info.length)txt+='\n\nঅন্যান্য তথ্য:\n'+info.join('\n');
   const GS=S.find(s=>s.gate);
+  const prev=histGet().filter(x=>x.t===T.name&&x.pid!==pid()).pop();
+  const cmpHTML=prev&&!CONFIG.hideBars?`<div class="note cmp"><b>আগের টেস্টের সাথে তুলনা</b> (${bn(new Date(prev.d).getDate())}/${bn(new Date(prev.d).getMonth()+1)}, আইডি ${esc(prev.pid)})`+R.filter(r=>prev.s[r.k]!==undefined).map(r=>{const a=prev.s[r.k],d=r.p-a;return `<div class="cr"><span>${r.t}</span><em>${bn(a)}% → ${bn(r.p)}% <i class="${d<0?'dn':d>0?'up':''}">${d<0?'▼ কমেছে':d>0?'▲ বেড়েছে':'একই'}</i></em></div>`}).join('')+'</div>':'';
   const planHTML=typeof CONFIG.plan==='function'?CONFIG.plan({R,top,A,danger:!!A._danger,bn,esc,docq:SCv().flatMap(s=>qv(s).filter(x=>s.q[x].doc&&A[s.k+x]>0).map(x=>s.q[x].q))}):'';
-  card.innerHTML=`<div class="rhead" style="--tc:${(CH.find(c=>c.name===T.name||(c.sub||[]).some(x=>x.name===T.name))||{}).c||'#0f5a46'}">${ICO(T.icon||T.name)}<div><small>ফলাফল</small><h2>${esc(T.ask)}</h2>${ONLY()?`<span class="onlyb">${ICO(ONLY()[0])}শুধু ${esc(partName(ONLY()[0]))} যাচাই</span>`:''}</div></div>`+banner('result',false,true)+(A._danger&&GS?`<div class="danger"><h2>${esc(GS.gate.title||'')}</h2><p>${esc(GS.gate.text||'')}</p></div>`:'')+(typeof CONFIG.top==='function'?CONFIG.top({A}):'')+`<p class="pid">রোগীর আইডি: <b>${esc(pid())}</b><span>রাকির সাথে কথা বলার সময় এই নম্বরটি বলুন</span></p>
+  card.innerHTML=`<div class="rhead" style="--tc:${(CH.find(c=>c.name===T.name||(c.sub||[]).some(x=>x.name===T.name))||{}).c||'#0f5a46'}">${ICO(T.icon||T.name)}<div><small>ফলাফল</small><h2>${esc(T.ask)}</h2>${ONLY()?`<span class="onlyb">${ICO(ONLY()[0])}শুধু ${esc(partName(ONLY()[0]))} যাচাই</span>`:''}</div></div>`+banner('result',false,true)+cmpHTML+(A._danger&&GS?`<div class="danger"><h2>${esc(GS.gate.title||'')}</h2><p>${esc(GS.gate.text||'')}</p></div>`:'')+(typeof CONFIG.top==='function'?CONFIG.top({A}):'')+`<p class="pid">রোগীর আইডি: <b>${esc(pid())}</b><span>রাকির সাথে কথা বলার সময় এই নম্বরটি বলুন</span></p>
   <div class="big"><strong>${bn(top.p)}%</strong><div>${top.p===0?'কোনো লক্ষণ মেলেনি':ONLY()?`<b>${top.t}</b>-এর লক্ষণ মিলেছে`:`সবচেয়ে বেশি লক্ষণ মিলেছে <b>${top.t}</b>-এর সাথে`}<br><span class="lv">মাত্রা: ${level(top.p)}</span></div></div>
   <div class="res">`+R.map(r=>`<div class="row"><div class="h"><span>${r.t}</span><em>${bn(r.p)}% · ${level(r.p)}</em></div><div class="meter"><i style="background:${r.c}" data-w="${r.p}"></i></div></div>`).join('')+`</div>
   <div class="acts"><button type="button" class="act" id="dl">${ICO('download')}<span>ফলাফলের ছবি<small>ডাউনলোড করুন</small></span></button><button type="button" class="act" id="sh">${ICO('share')}<span>প্রশ্ন ও উত্তর<small>শেয়ার বা কপি করুন</small></span></button></div><p class="warn" id="wn" style="color:var(--grn)"></p>
@@ -343,9 +375,11 @@ function result(){
   ${R.find(r=>r.k==='was')?.p>=50?'<div class="note"><b>ওয়াসওয়াসা বেশি এসেছে:</b> রুকইয়াহর পাশাপাশি একজন মানসিক স্বাস্থ্য বিশেষজ্ঞের পরামর্শ নেওয়া ভালো — এর চিকিৎসা আছে এবং তা কার্যকর।</div>':''}
   <div class="note"><b>মনে রাখবেন:</b> এটি প্রাথমিক ধারণা মাত্র, নিশ্চিত রোগনির্ণয় নয়। শারীরিক লক্ষণের জন্য ডাক্তার দেখান, আর সঠিক রুকইয়াহ পরামর্শের জন্য অভিজ্ঞ রাকির সাথে কথা বলুন।</div>
   <h3 class="oth">${ICO('grid')}অন্য টেস্ট</h3><div class="grid sm">${CH.filter(c=>!c.own&&!c.soon).map(c=>`<a class="tile" style="--tc:${c.c||'#0f5a46'}" href="${esc(c.href)}${c.sub?'':'#start'}">${ICO(c.icon||c.name)}<b>${esc(c.label)}</b></a>`).join('')}</div>
-  <div class="nav"><button class="btn g wide" id="rs">↺ আবার শুরু করুন</button></div><div id="ov" class="sheet hide"></div>`;
+  <div id="pushbox"></div><div class="nav"><button class="btn g wide" id="rs">↺ আবার শুরু করুন</button></div><div id="ov" class="sheet hide"></div>`;
   bindAds();if(CONFIG.hideBars)card.querySelectorAll('.big,.res').forEach(e=>e.remove());requestAnimationFrame(()=>card.querySelectorAll('.meter i').forEach(m=>m.style.width=m.dataset.w+'%'));
-  if(COL.on&&P.phone&&!P.sent){send('result',{pid:pid(),name:P.name,phone:P.phone,only:ONLY()?ONLY().join(','):'all',scores:R.map(r=>`${r.t}: ${r.p}%`).join(' | '),notes:notes.join('\n'),info:info.join('\n'),test:T.name});P.sent=true;save()}
+  if(P.phone){const h=histGet();if(!h.some(x=>x.pid===pid())){h.push({pid:pid(),t:T.name,ask:T.ask,href:location.pathname.split('/').pop()||'index.html',only:ONLY()?ONLY().join(','):'',d:Date.now(),s:Object.fromEntries(R.map(r=>[r.k,r.p])),top:top.p?top.t:'',tk:top.p?top.k:'',tp:top.p,fu:{}});histSet(h)}}
+  pushOffer();
+  if(COL.on&&P.phone&&!P.sent){send('result',{pid:pid(),prev:prev?prev.pid:'',top:top.p?top.k+' '+top.p:'',name:P.name,phone:P.phone,only:ONLY()?ONLY().join(','):'all',scores:R.map(r=>`${r.t}: ${r.p}%`).join(' | '),notes:notes.join('\n'),info:info.join('\n'),test:T.name});P.sent=true;save()}
   document.getElementById('rs').onclick=()=>{for(const k in A)delete A[k];for(const k in D)delete D[k];P.sent=false;save();go(0)};
   const ov=document.getElementById('ov'),wn=document.getElementById('wn');
   const closeOv=()=>ov.classList.add('hide');ov.onclick=e=>{if(e.target===ov)closeOv()};
@@ -409,6 +443,16 @@ async function resultImage(R,top){
   x.textAlign='right';x.font=F(700,28);x.fillText('রুকইয়াহ ফাস্ট টেস্ট',W-pad,H-74);x.font=F(500,24);x.fillText('ruqyah-fast-test.netlify.app',W-pad,H-36);x.textAlign='left';
   x.font=F(500,24);x.fillStyle='rgba(255,255,255,.85)';x.fillText('কথা বলার সময় রোগীর আইডি বলুন',pad,H-30);
   return await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png'))}
+// ---- ফোনে নোটিফিকেশন (OneSignal) — config.js-এ push.appId দিলে চালু হবে ----
+const PU=CONFIG.push||{};let osLoaded=false;
+function osLoad(){if(!PU.appId||osLoaded)return;osLoaded=true;window.OneSignalDeferred=window.OneSignalDeferred||[];
+  const sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;document.head.appendChild(sc);
+  OneSignalDeferred.push(async OS=>{await OS.init({appId:PU.appId,serviceWorkerPath:'OneSignalSDKWorker.js',notifyButton:{enable:false},promptOptions:{autoPrompt:false}})})}
+function pushOffer(){const box=document.getElementById('pushbox');if(!box||!PU.appId||!('Notification' in window)||!P.phone)return;
+  osLoad();const done=Notification.permission==='granted';
+  box.innerHTML=`<div class="fu">${ICO('phone')}<div class="fub"><h3>${done?'মনে করিয়ে দেওয়া চালু আছে':'৭ দিন পর মনে করিয়ে দেব?'}</h3><p>${done?'৭ দিন পর এই ফোনে একটা নোটিফিকেশন আসবে — কেমন আছেন জানাতে।':'রুকইয়াহ শুরুর ৭ দিন পর এই ফোনে ছোট একটা নোটিফিকেশন যাবে, যাতে জানাতে পারেন কেমন আছেন।'}</p>${done?'':'<button type="button" class="btn p wide" id="puGo">হ্যাঁ, মনে করিয়ে দিন</button>'}</div></div>`;
+  const reg=async()=>{const u=await uid(P.phone);OneSignalDeferred.push(async OS=>{try{if(u)await OS.login(u);await OS.Notifications.requestPermission();OS.User.addTags({last_pid:pid(),last_test:T.name})}catch(e){}})};
+  if(done)reg();const b=document.getElementById('puGo');if(b)b.onclick=()=>{reg();box.innerHTML=''}}
 function go(n){stopRec();step=Math.max(0,Math.min(V().length+1,n));if(step>0)pid();save();drawTabs();
   if(step===0)intro();else if(step<=V().length)section(step-1);else result();
   window.scrollTo({top:0,behavior:'smooth'})}
