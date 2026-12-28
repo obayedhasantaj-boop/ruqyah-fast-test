@@ -15,7 +15,7 @@ const FOLLOW_DAYS = [7, 30];
 
 const HEAD = {
   lead:     ['name', 'phone', 'test'],
-  result:   ['pid', 'test', 'only', 'top', 'scores', 'name', 'phone', 'prev', 'notes', 'info'],
+  result:   ['pid', 'test', 'only', 'top', 'scores', 'name', 'phone', 'prev', 'qa', 'notes', 'info'],
   followup: ['pid', 'test', 'day', 'feel', 'raqi', 'name', 'phone'],
   raqi:     ['pid', 'raqi', 'finding', 'findingText', 'level', 'note']
 };
