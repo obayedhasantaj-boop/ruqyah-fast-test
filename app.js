@@ -406,7 +406,7 @@ async function resultImage(R,top){
   y+=10;x.fillStyle='#5b6b65';x.font=F(500,26);
   ['এটি প্রাথমিক ধারণা, নিশ্চিত রোগনির্ণয় নয়।','ডাক্তারের চিকিৎসাও চালিয়ে যান।'].forEach(t=>{x.fillText(t,pad,y);y+=40});
   x.fillStyle=col;x.fillRect(0,H-180,W,180);x.fillStyle='#fff';x.font=F(600,28);x.fillText('সাপোর্ট দরকার হলে যেকোনো সময় WhatsApp করুন',pad,H-128);
-  x.font=F(700,46);x.fillText(CT.whatsapp?'☎ '+bn(waLocal()):'',pad,H-70);
+  x.font=F(700,46);x.fillText(CT.whatsapp?'☎ '+waLocal():'',pad,H-70);
   x.textAlign='right';x.font=F(700,28);x.fillText('রুকইয়াহ ফাস্ট টেস্ট',W-pad,H-74);x.font=F(500,24);x.fillText('ruqyah-fast-test.netlify.app',W-pad,H-36);x.textAlign='left';
   x.font=F(500,24);x.fillStyle='rgba(255,255,255,.85)';x.fillText('কথা বলার সময় রোগীর আইডি বলুন',pad,H-30);
   return await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png'))}
