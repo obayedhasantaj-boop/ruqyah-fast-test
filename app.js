@@ -172,6 +172,7 @@ const FB='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><pa
 // ---- রোগীর আইডি: মাসের শুরু থেকে সেকেন্ড গুনে সিরিয়াল, তারপর মাস ও বছর (যেমন 0845213-1226) ----
 function pid(){if(!A._id){const d=new Date(),m=new Date(d.getFullYear(),d.getMonth(),1);
   A._id=String(Math.floor((d-m)/1000)).padStart(7,'0')+'-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getFullYear()).slice(-2);save()}return A._id}
+const waLocal=()=>{const d=String(CT.whatsapp||'').replace(/\D/g,'');const l=d.startsWith('880')?'0'+d.slice(3):d;return l.length===11?l.slice(0,5)+'-'+l.slice(5):l};
 const wa=t=>'https://wa.me/'+String(CT.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent((A._id?'রোগীর আইডি: '+A._id+'\n':'')+t);
 const WA='<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>';
 function banner(k,big,stick){const a=AD[k];if(!a)return '';const tag=a.link?'a':'div';
@@ -380,12 +381,12 @@ function qaText(R){const d=new Date(),L=[];
     let n=0;(scored(s)?qv(s):s.q.map((q,j)=>j)).forEach(j=>{const q=s.q[j],id=s.k+j,a=ansLabel(s,q,A[id]);n++;
       if(a===null&&!D[id])return;rows.push(`${bn(n)}. ${q.q} — ${a===null?'উত্তর দেওয়া হয়নি':a}`+(D[id]?`\n   বিবরণ: ${D[id]}`:''))});
     if(rows.length){L.push('','【'+s.t+'】');L.push(...rows)}});
-  L.push('','ruqyah-fast-test.netlify.app');return L.join('\n')}
+  L.push('','—— সাপোর্ট দরকার হলে ——');if(CT.whatsapp)L.push('WhatsApp: '+waLocal()+' (wa.me/'+String(CT.whatsapp).replace(/\D/g,'')+')');L.push('কথা বলার সময় রোগীর আইডি বলুন: '+pid());L.push('ruqyah-fast-test.netlify.app');return L.join('\n')}
 // ---- ফলাফলের ছবি: প্রতিবার একই নকশায় ক্যানভাসে আঁকা ----
 async function resultImage(R,top){
   try{await Promise.all(['700 48px "Hind Siliguri"','500 30px "Hind Siliguri"','700 52px "Noto Serif Bengali"'].map(f=>document.fonts.load(f)))}catch(e){}
   const W=1080,pad=64,rowH=CONFIG.hideBars?120:132,col=(CH.find(c=>c.name===T.name||(c.sub||[]).some(x=>x.name===T.name))||{}).c||'#0f5a46';
-  const hh=ONLY()?250:200,H=hh+210+R.length*rowH+260;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const hh=ONLY()?250:200,H=hh+210+R.length*rowH+330;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
   const F=(w,sz,fam)=>`${w} ${sz}px "${fam||'Hind Siliguri'}", sans-serif`;
   const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
   const fit=(t,max,w,sz,fam)=>{let z=sz;x.font=F(w,z,fam);while(x.measureText(t).width>max&&z>20){z-=2;x.font=F(w,z,fam)}};
@@ -403,9 +404,11 @@ async function resultImage(R,top){
     const p=CONFIG.hideBars?(r.n?r.sum/r.n:0):r.p/100;x.fillStyle='#e3ebe7';rr(pad,y+56,W-pad*2,26,13);x.fill();if(p>0){x.fillStyle=r.c;rr(pad,y+56,Math.max(26,(W-pad*2)*p),26,13);x.fill()}
     y+=rowH});
   y+=10;x.fillStyle='#5b6b65';x.font=F(500,26);
-  ['এটি প্রাথমিক ধারণা, নিশ্চিত রোগনির্ণয় নয়। রাকির সাথে কথা বলার সময়','রোগীর আইডি বলুন। ডাক্তারের চিকিৎসাও চালিয়ে যান।'].forEach(t=>{x.fillText(t,pad,y);y+=40});
-  x.fillStyle=col;x.fillRect(0,H-110,W,110);x.fillStyle='#fff';x.font=F(700,32);x.fillText('রুকইয়াহ ফাস্ট টেস্ট',pad,H-46);
-  x.textAlign='right';x.font=F(500,28);x.fillText('ruqyah-fast-test.netlify.app',W-pad,H-46);x.textAlign='left';
+  ['এটি প্রাথমিক ধারণা, নিশ্চিত রোগনির্ণয় নয়।','ডাক্তারের চিকিৎসাও চালিয়ে যান।'].forEach(t=>{x.fillText(t,pad,y);y+=40});
+  x.fillStyle=col;x.fillRect(0,H-180,W,180);x.fillStyle='#fff';x.font=F(600,28);x.fillText('সাপোর্ট দরকার হলে যেকোনো সময় WhatsApp করুন',pad,H-128);
+  x.font=F(700,46);x.fillText(CT.whatsapp?'☎ '+bn(waLocal()):'',pad,H-70);
+  x.textAlign='right';x.font=F(700,28);x.fillText('রুকইয়াহ ফাস্ট টেস্ট',W-pad,H-74);x.font=F(500,24);x.fillText('ruqyah-fast-test.netlify.app',W-pad,H-36);x.textAlign='left';
+  x.font=F(500,24);x.fillStyle='rgba(255,255,255,.85)';x.fillText('কথা বলার সময় রোগীর আইডি বলুন',pad,H-30);
   return await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png'))}
 function go(n){stopRec();step=Math.max(0,Math.min(V().length+1,n));if(step>0)pid();save();drawTabs();
   if(step===0)intro();else if(step<=V().length)section(step-1);else result();

@@ -10,7 +10,7 @@ window.CONFIG={
 // show: true দেখাবে, false লুকাবে
 // icon: অ্যাপের ছবি (images ফোল্ডারে রাখুন, বর্গাকার, যেমন ৫১২×৫১২)। ছবি না থাকলে ডিফল্ট আইকন দেখাবে।
 // link: Play Store-এর লিংক। খালি ('') থাকলে "শীঘ্রই আসছে" দেখাবে।
-app:{show:true,name:'মাসনুন রুকিয়া',text:'অ্যাপ ডাউনলোড করুন',icon:'images/app-icon.png',link:''},
+app:{show:true,name:'Ruqyah Connect',text:'অ্যাপ ডাউনলোড করুন',icon:'images/app-icon.png',link:''},
 
 // ---------- লগইন ----------
 // on: true হলে শুরুতে WhatsApp নম্বর আর ৪ সংখ্যার পিন চাইবে
