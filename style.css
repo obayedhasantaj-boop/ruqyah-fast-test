@@ -247,3 +247,15 @@ div.appin .appbtn{background:var(--chip);color:var(--soft)}
 .oth{display:flex;align-items:center;gap:8px;margin:22px 0 4px;font:700 18px "Noto Serif Bengali",serif;color:var(--grn)}
 .oth .ico{width:24px;height:24px}
 .tab{white-space:nowrap}
+/* ফলাফল: ছবি ও শেয়ার */
+body.st0 .tabs,body.st0 .bar{display:none}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 4px}
+.act{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;border:2px solid var(--grn);background:color-mix(in srgb,var(--grn) 7%,var(--paper));color:var(--grn);font:700 16px/1.25 "Hind Siliguri",sans-serif;text-align:left;text-decoration:none;cursor:pointer;min-height:64px}
+.act .ico,.act svg{width:34px;height:34px;flex:none}
+.act span{display:grid}.act small{font-weight:500;font-size:13px;color:var(--soft)}
+.act:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.shbox h3{display:flex;align-items:center;gap:8px;margin:0 44px 12px 0;font:700 20px "Noto Serif Bengali",serif;color:var(--grn)}
+.shbox h3 .ico{width:26px;height:26px}
+.imgbox img{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin-bottom:10px}
+.qa{min-height:220px;font-size:14px}
+.sheet{z-index:200}

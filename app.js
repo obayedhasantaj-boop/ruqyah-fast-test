@@ -18,6 +18,8 @@ const OF=[['একাধিকবার পেয়েছি',2],['একবা
 const OTH=CONFIG.other||null;
 const CH=(CONFIG.tests||[]).map(t=>({...t,own:t.name===T.name}));
 const O=[['হ্যাঁ, প্রায়ই',2],['মাঝে মাঝে',1],['না',0]];
+const OT=[['একাধিকবার',2],['একবার',1],['কখনো না',0]];
+const optsOf=(s,q)=>s.opts||(q.o==='found'?OF:q.o==='times'?OT:O);
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const A={},D={};let step=0;
 // ---- লগইন: WhatsApp নম্বর + ৪ সংখ্যার পিন (এই ডিভাইসেই যাচাই হয়) ----
@@ -88,12 +90,16 @@ info:'<circle cx="24" cy="24" r="18"/><path d="M24 22v11"/><circle cx="24" cy="1
 tap:'<path d="M19 26V11a3 3 0 0 1 6 0v12l7.5 1.5a4 4 0 0 1 3.2 4.6L34 38a5 5 0 0 1-5 4h-6.5a6 6 0 0 1-4.6-2.2L12 32.5a2.8 2.8 0 0 1 4.2-3.7z"/><path d="M13 13a9 9 0 0 1 18 0"/>',
 search:'<circle cx="21" cy="21" r="12"/><path d="m30 30 11 11"/>',
 soon:'<circle cx="24" cy="24" r="17"/><path d="M24 14v10l7 5"/>'};
+I.download='<path d="M24 6v24M14 21l10 10 10-10"/><path d="M8 36v4a3 3 0 0 0 3 3h26a3 3 0 0 0 3-3v-4"/>';
+I.share='<circle cx="35" cy="11" r="5.5"/><circle cx="13" cy="24" r="5.5"/><circle cx="35" cy="37" r="5.5"/><path d="m18 21 12-7M18 27l12 7"/>';
+I.copy='<rect x="16" y="16" width="24" height="26" rx="4"/><path d="M32 16v-6a3 3 0 0 0-3-3H11a3 3 0 0 0-3 3v20a3 3 0 0 0 3 3h5"/>';
+I.child='<circle cx="28" cy="17" r="11"/><path d="M18 13h20M17.5 21h21M20 25 9 38"/><circle cx="7.5" cy="40" r="3.5"/>';
 I.child0=I.baby0;I.child3=I.baby3;
 const ICO=(k,cls)=>I[k]?`<svg class="ico ${cls||''}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`:'';
 const onlyBadge=()=>ONLY()?`<p class="onlyb">${ICO(ONLY()[0])}শুধু ${esc(partName(ONLY()[0]))} যাচাই হচ্ছে</p>`:'';
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const card=document.getElementById('card'),tabs=document.getElementById('tabs'),prog=document.getElementById('prog');
-function drawTabs(){
+function drawTabs(){document.body.classList.toggle('st0',step===0);
   const N=V().length+2;const names=['শুরু',...V().map(s=>s.t),'ফলাফল'];
   tabs.innerHTML=names.map((n,i)=>`<span class="tab ${i===step?'on':i<step?'done':''}">${bn(i)}. ${n}</span>`).join('');
   prog.style.width=(step/(V().length+1)*100)+'%';
@@ -170,7 +176,7 @@ const wa=t=>'https://wa.me/'+String(CT.whatsapp).replace(/\D/g,'')+'?text='+enco
 const WA='<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>';
 function banner(k,big,stick){const a=AD[k];if(!a)return '';const tag=a.link?'a':'div';
   return `<${tag} class="ad ${big?'adbig':''} ${stick?'stick':''}" ${a.link?`href="${esc(a.link)}" target="_blank" rel="noopener"`:''} style="--ac:${a.c}">
-  <div class="adph"><strong>${esc(a.t)}</strong><span>${esc(a.s)}</span><em>বিজ্ঞাপনের জায়গা</em></div>
+  <div class="adph"><strong>${esc(a.t)}</strong><span>${esc(a.s)}</span></div>
   ${a.img?`<img src="${esc(a.img)}" alt="${esc(a.t)}">`:''}</${tag}>`}
 function bindAds(){card.querySelectorAll('.ad img').forEach(i=>{i.onerror=()=>i.remove();if(i.complete&&!i.naturalWidth)i.remove()})}
 const IC={ok:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',pen:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
@@ -277,7 +283,7 @@ function section(i){
   ${onlyBadge()}<div class="hintrow"><span>${ICO('tap')}উত্তর বাছুন</span><span>${IC.pen}${IC.mic}বিবরণ <small>(ঐচ্ছিক)</small></span></div>
   <div id="qalert"></div><div class="qstat"><span id="cnt"></span><button type="button" class="undo" id="undo">↶ আগের প্রশ্ন</button></div>`+
   qv(s).map((j,n)=>{const q=s.q[j],id=s.k+j;return `<div class="q" id="q-${id}"><p class="qt"><b>${bn(n+1)}.</b>${q.q}</p><div class="arow"><div class="opts" role="radiogroup">`+
-   (s.opts||(q.o==='found'?OF:O)).map(([l,v])=>`<label><input type="radio" name="${id}" value="${v}" ${A[id]===v?'checked':''}><span>${l}</span></label>`).join('')+`</div><div class="ic"><button type="button" class="icb pen" data-for="${id}" aria-label="লিখে বিবরণ দিন" title="লিখে বিবরণ দিন">${IC.pen}</button><button type="button" class="icb micb" data-for="${id}" aria-label="বলে বিবরণ দিন" title="বলে বিবরণ দিন">${IC.mic}</button></div></div>
+   optsOf(s,q).map(([l,v])=>`<label><input type="radio" name="${id}" value="${v}" ${A[id]===v?'checked':''}><span>${l}</span></label>`).join('')+`</div><div class="ic"><button type="button" class="icb pen" data-for="${id}" aria-label="লিখে বিবরণ দিন" title="লিখে বিবরণ দিন">${IC.pen}</button><button type="button" class="icb micb" data-for="${id}" aria-label="বলে বিবরণ দিন" title="বলে বিবরণ দিন">${IC.mic}</button></div></div>
    <textarea class="det hide" id="d-${id}" placeholder="কবে থেকে, কেমন হয়, কত ঘন ঘন…">${esc(D[id]||'')}</textarea>
    <p class="mic hide" id="ms-${id}"></p>
    <button type="button" class="sv hide" id="sv-${id}">${IC.ok}<span>সেভ করুন</span></button>
@@ -310,7 +316,7 @@ function section(i){
 }
 function level(p){return p>=75?'খুব বেশি':p>=50?'বেশি':p>=25?'মাঝারি':'কম'}
 function result(){
-  const R=RESv().map(r=>{let sum=0,n=0;SCv().forEach(s=>s.q.forEach((q,j)=>{if(q.cat===r.k){const w=q.w||1,mx=s.opts?Math.max(...s.opts.map(o=>o[1])):2;n+=w*mx;sum+=(A[s.k+j]||0)*w}}));return {...r,p:n?Math.round(sum/n*100):0}});
+  const R=RESv().map(r=>{let sum=0,n=0;SCv().forEach(s=>s.q.forEach((q,j)=>{if(q.cat===r.k){const w=q.w||1,mx=s.opts?Math.max(...s.opts.map(o=>o[1])):2;n+=w*mx;sum+=(A[s.k+j]||0)*w}}));return {...r,p:n?Math.round(sum/n*100):0,sum,n}});
   const IS=S.filter(s=>s.info&&vis(s));const info=IS.flatMap(s=>s.q.map((q,j)=>A[s.k+j]?`• ${q.q} — ${A[s.k+j]}`:'').filter(Boolean));
   const unchk=IS.flatMap(s=>s.q.filter((q,j)=>q.check&&A[s.k+j]==='না').map(q=>q.short||q.q));
   const top=[...R].sort((a,b)=>b.p-a.p)[0];
@@ -319,28 +325,88 @@ function result(){
   if(notes.length)txt+='\n\nবিবরণ:\n'+notes.join('\n');
   if(info.length)txt+='\n\nঅন্যান্য তথ্য:\n'+info.join('\n');
   const GS=S.find(s=>s.gate);
+  const planHTML=typeof CONFIG.plan==='function'?CONFIG.plan({R,top,A,danger:!!A._danger,bn,esc,docq:SCv().flatMap(s=>qv(s).filter(x=>s.q[x].doc&&A[s.k+x]>0).map(x=>s.q[x].q))}):'';
   card.innerHTML=`<div class="rhead" style="--tc:${(CH.find(c=>c.name===T.name||(c.sub||[]).some(x=>x.name===T.name))||{}).c||'#0f5a46'}">${ICO(T.icon||T.name)}<div><small>ফলাফল</small><h2>${esc(T.ask)}</h2>${ONLY()?`<span class="onlyb">${ICO(ONLY()[0])}শুধু ${esc(partName(ONLY()[0]))} যাচাই</span>`:''}</div></div>`+banner('result',false,true)+(A._danger&&GS?`<div class="danger"><h2>${esc(GS.gate.title||'')}</h2><p>${esc(GS.gate.text||'')}</p></div>`:'')+(typeof CONFIG.top==='function'?CONFIG.top({A}):'')+`<p class="pid">রোগীর আইডি: <b>${esc(pid())}</b><span>রাকির সাথে কথা বলার সময় এই নম্বরটি বলুন</span></p>
-  <div class="big"><strong>${bn(top.p)}%</strong><div>সবচেয়ে বেশি লক্ষণ মিলেছে <b>${top.t}</b>-এর সাথে<br><span class="lv">মাত্রা: ${level(top.p)}</span></div></div>
+  <div class="big"><strong>${bn(top.p)}%</strong><div>${top.p===0?'কোনো লক্ষণ মেলেনি':ONLY()?`<b>${top.t}</b>-এর লক্ষণ মিলেছে`:`সবচেয়ে বেশি লক্ষণ মিলেছে <b>${top.t}</b>-এর সাথে`}<br><span class="lv">মাত্রা: ${level(top.p)}</span></div></div>
   <div class="res">`+R.map(r=>`<div class="row"><div class="h"><span>${r.t}</span><em>${bn(r.p)}% · ${level(r.p)}</em></div><div class="meter"><i style="background:${r.c}" data-w="${r.p}"></i></div></div>`).join('')+`</div>
-  ${typeof CONFIG.plan==='function'?CONFIG.plan({R,top,A,danger:!!A._danger,bn,esc,docq:SCv().flatMap(s=>s.q.filter((q,x)=>q.doc&&A[s.k+x]>0).map(q=>q.q))}):''}
+  <div class="acts"><button type="button" class="act" id="dl">${ICO('download')}<span>ফলাফলের ছবি<small>ডাউনলোড করুন</small></span></button><button type="button" class="act" id="sh">${ICO('share')}<span>প্রশ্ন ও উত্তর<small>শেয়ার বা কপি করুন</small></span></button></div><p class="warn" id="wn" style="color:var(--grn)"></p>
+  ${planHTML}
   ${S.filter(s=>s.side&&s.note&&vis(s)).map(s=>s.note({A,s,bn,esc,tests:CONFIG.tests||[]})).join('')}
   ${CT.whatsapp?`<div class="cta"><h3>${esc(CT.title||'')}</h3>
-   <a class="wa" target="_blank" rel="noopener" href="${wa(`আসসালামু আলাইকুম।${P.name?' আমি '+P.name+'।':''} আমি ${T.ask}${ONLY()?' (শুধু '+partName(ONLY()[0])+')':''} দিয়েছি। আমার ফলাফল:\n${R.map(r=>`${r.t}: ${bn(r.p)}%`).join('\n')}\n\nআমি এ বিষয়ে পরামর্শ চাই।`)}">${WA}<span>${esc(CT.talk||'')}</span></a>
+   <a class="wa" target="_blank" rel="noopener" href="${wa(`আসসালামু আলাইকুম।${P.name?' আমি '+P.name+'।':''} আমি ${T.ask} দিয়েছি${ONLY()?', শুধু '+partName(ONLY()[0])+' যাচাই করেছি':''}। আমার ফলাফল:\n${R.map(r=>`${r.t}: ${bn(r.p)}%`).join('\n')}\n\nআমি এ বিষয়ে পরামর্শ চাই।`)}">${WA}<span>${esc(CT.talk||'')}</span></a>
    ${CT.webinar?`<a class="wa alt" target="_blank" rel="noopener" href="${wa(`আসসালামু আলাইকুম।${P.name?' আমি '+P.name+'।':''} আমি ফ্রি রুকইয়াহ ওয়েবিনারে যোগ দিতে চাই। অনুগ্রহ করে লিংকটি পাঠান।`)}">${WA}<span>${esc(CT.webinar)}</span></a>
    <p>${esc(CT.webinarNote||'')}</p>`:''}</div>`:''}
-  ${CM.label?`<div class="comm">${[['facebook','fb',FB],['whatsapp','wc',WA]].map(([k,c,ic])=>CM[k]?`<a class="cm ${c}" target="_blank" rel="noopener" href="${esc(CM[k])}">${ic}<span>${esc(CM.label)}</span></a>`:`<span class="cm ${c} off">${ic}<span>${esc(CM.label)}<small>শীঘ্রই আসছে</small></span></span>`).join('')}</div>`:''}
+  ${CM.label?`<div class="comm">${[['facebook','fb',FB],['whatsapp','wc',WA]].map(([k,c,ic])=>CM[k]?`<a class="cm ${c}" target="_blank" rel="noopener" href="${esc(CM[k])}">${ic}<span>${esc(CM.label)}<small>${k==='facebook'?'Facebook গ্রুপ':'WhatsApp কমিউনিটি'}</small></span></a>`:`<span class="cm ${c} off">${ic}<span>${esc(CM.label)}<small>${k==='facebook'?'Facebook গ্রুপ':'WhatsApp কমিউনিটি'} · শীঘ্রই আসছে</small></span></span>`).join('')}</div>`:''}
   ${unchk.length?`<div class="note warnbox"><b>আগে এগুলো যাচাই করে নিন:</b> ${unchk.map(esc).join('; ')}। সাধারণ কারণ বাদ দিলে ফলাফল বেশি নির্ভরযোগ্য হবে।</div>`:''}
-  <div class="note"><b>কীভাবে বুঝবেন:</b> ০–২৪% কম, ২৫–৪৯% মাঝারি, ৫০–৭৪% বেশি, ৭৫%+ খুব বেশি। কয়েকটি ভাগে একসাথে বেশি এলে তা সাধারণ ব্যাপার — একাধিক সমস্যা একসাথে থাকতে পারে।</div>
+  ${CONFIG.hideBars?'':`<div class="note"><b>কীভাবে বুঝবেন:</b> ০–২৪% কম, ২৫–৪৯% মাঝারি, ৫০–৭৪% বেশি, ৭৫%+ খুব বেশি।${ONLY()?'':' কয়েকটি ভাগে একসাথে বেশি এলে তা সাধারণ ব্যাপার — একাধিক সমস্যা একসাথে থাকতে পারে।'}</div>`}
+  ${!CONFIG.hideBars&&!planHTML.includes('দোষী')?'<div class="note"><b>কাউকে সন্দেহ করবেন না:</b> কে করেছে বা কার নজর লেগেছে, তা এই টেস্ট বলে না। আন্দাজে কাউকে দোষারোপ করা গুনাহ — আল্লাহ বলেছেন, "তোমরা অধিক অনুমান থেকে বেঁচে থাকো" (সূরা হুজুরাত ১২)।</div>':''}
   ${R.find(r=>r.k==='was')?.p>=50?'<div class="note"><b>ওয়াসওয়াসা বেশি এসেছে:</b> রুকইয়াহর পাশাপাশি একজন মানসিক স্বাস্থ্য বিশেষজ্ঞের পরামর্শ নেওয়া ভালো — এর চিকিৎসা আছে এবং তা কার্যকর।</div>':''}
   <div class="note"><b>মনে রাখবেন:</b> এটি প্রাথমিক ধারণা মাত্র, নিশ্চিত রোগনির্ণয় নয়। শারীরিক লক্ষণের জন্য ডাক্তার দেখান, আর সঠিক রুকইয়াহ পরামর্শের জন্য অভিজ্ঞ রাকির সাথে কথা বলুন।</div>
   <h3 class="oth">${ICO('grid')}অন্য টেস্ট</h3><div class="grid sm">${CH.filter(c=>!c.own&&!c.soon).map(c=>`<a class="tile" style="--tc:${c.c||'#0f5a46'}" href="${esc(c.href)}${c.sub?'':'#start'}">${ICO(c.icon||c.name)}<b>${esc(c.label)}</b></a>`).join('')}</div>
-  <div class="nav"><button class="btn g" id="rs">আবার শুরু করুন</button><button class="btn p" id="cp">ফলাফল কপি করুন</button><p class="warn" id="wn" style="color:var(--grn)"></p></div>`;
+  <div class="nav"><button class="btn g wide" id="rs">↺ আবার শুরু করুন</button></div><div id="ov" class="sheet hide"></div>`;
   bindAds();if(CONFIG.hideBars)card.querySelectorAll('.big,.res').forEach(e=>e.remove());requestAnimationFrame(()=>card.querySelectorAll('.meter i').forEach(m=>m.style.width=m.dataset.w+'%'));
   if(COL.on&&P.phone&&!P.sent){send('result',{pid:pid(),name:P.name,phone:P.phone,only:ONLY()?ONLY().join(','):'all',scores:R.map(r=>`${r.t}: ${r.p}%`).join(' | '),notes:notes.join('\n'),info:info.join('\n'),test:T.name});P.sent=true;save()}
   document.getElementById('rs').onclick=()=>{for(const k in A)delete A[k];for(const k in D)delete D[k];P.sent=false;save();go(0)};
-  document.getElementById('cp').onclick=async()=>{const w=document.getElementById('wn');
-    try{await navigator.clipboard.writeText(T.ask+(ONLY()?' (শুধু '+partName(ONLY()[0])+')':'')+' ফলাফল\nরোগীর আইডি: '+pid()+'\n'+txt);w.textContent='কপি হয়েছে ✓'}catch(e){w.textContent='কপি করা যায়নি — স্ক্রিনশট নিন।'}};
+  const ov=document.getElementById('ov'),wn=document.getElementById('wn');
+  const closeOv=()=>ov.classList.add('hide');ov.onclick=e=>{if(e.target===ov)closeOv()};
+  document.getElementById('dl').onclick=async()=>{wn.textContent='ছবি তৈরি হচ্ছে…';
+    let blob;try{blob=await resultImage(R,top)}catch(e){wn.textContent='ছবি তৈরি করা যায়নি — স্ক্রিনশট নিন।';return}
+    wn.textContent='';const fname='ruqyah-result-'+pid()+'.png',url=URL.createObjectURL(blob);
+    try{const a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove()}catch(e){}
+    const file=new File([blob],fname,{type:'image/png'}),canFile=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+    ov.innerHTML=`<div class="shbox imgbox"><button type="button" class="x" aria-label="বন্ধ করুন">✕</button><h3>${ICO('download')}ফলাফলের ছবি</h3>
+      <img src="${url}" alt="ফলাফলের ছবি"><p class="hint">${ICO('info')}<span>ডাউনলোড না হলে ছবির ওপর চেপে ধরে রাখুন, তারপর "Download image" বা "ছবি সেভ করুন" চাপুন।</span></p>
+      <div class="acts"><a class="act" href="${url}" download="${fname}">${ICO('download')}<span>আবার ডাউনলোড</span></a>${canFile?`<button type="button" class="act" id="shimg">${ICO('share')}<span>ছবি শেয়ার</span></button>`:''}</div></div>`;
+    ov.classList.remove('hide');ov.querySelector('.x').onclick=closeOv;
+    const si=document.getElementById('shimg');if(si)si.onclick=()=>navigator.share({files:[file],title:T.ask+' — ফলাফল'}).catch(()=>{})};
+  document.getElementById('sh').onclick=async()=>{const text=qaText(R);
+    if(navigator.share){try{await navigator.share({title:T.ask+' — ফলাফল',text});return}catch(e){if(e&&e.name==='AbortError')return}}
+    ov.innerHTML=`<div class="shbox"><button type="button" class="x" aria-label="বন্ধ করুন">✕</button><h3>${ICO('share')}প্রশ্ন ও উত্তর</h3>
+      <textarea class="det qa" readonly rows="10">${esc(text)}</textarea>
+      <div class="acts"><button type="button" class="act" id="cpy">${ICO('copy')}<span>কপি করুন</span></button><a class="act" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">${WA}<span>WhatsApp-এ পাঠান</span></a></div><p class="warn" id="cpm" style="color:var(--grn)"></p></div>`;
+    ov.classList.remove('hide');ov.querySelector('.x').onclick=closeOv;
+    document.getElementById('cpy').onclick=async()=>{const m=document.getElementById('cpm');
+      try{await navigator.clipboard.writeText(text);m.textContent='কপি হয়েছে ✓'}catch(e){const t=ov.querySelector('.qa');t.focus();t.select();m.textContent='লেখাটি বাছাই করা হয়েছে — চেপে ধরে "Copy" চাপুন।'}}};
 }
+// ---- প্রশ্ন ও উত্তরের লেখা (শেয়ার/কপির জন্য) ----
+function ansLabel(s,q,v){if(v===undefined||v==='')return null;if(s.info||s.gate)return String(v);const o=optsOf(s,q).find(x=>x[1]===v);return o?o[0]:String(v)}
+function qaText(R){const d=new Date(),L=[];
+  L.push(T.ask+' — ফলাফল');if(ONLY())L.push('যাচাই করা হয়েছে: শুধু '+partName(ONLY()[0]));
+  if(P.name)L.push('নাম: '+P.name);if(P.phone)L.push('WhatsApp: '+P.phone);
+  L.push('রোগীর আইডি: '+pid()+' · তারিখ: '+bn(d.getDate())+'/'+bn(d.getMonth()+1)+'/'+bn(d.getFullYear()));L.push('');
+  if(CONFIG.hideBars)R.forEach(r=>L.push(`${r.t}: ${bn(r.sum)}/${bn(r.n)}`));else R.forEach(r=>L.push(`${r.t}: ${bn(r.p)}% (${level(r.p)})`));
+  L.push('','—— প্রশ্ন ও উত্তর ——');
+  V().forEach(s=>{const rows=[];if(s.ages&&A._age!==undefined){const o=s.ages.o.find(x=>x[1]===A._age);if(o)rows.push(`• ${s.ages.q} — ${o[0]}`)}
+    let n=0;(scored(s)?qv(s):s.q.map((q,j)=>j)).forEach(j=>{const q=s.q[j],id=s.k+j,a=ansLabel(s,q,A[id]);n++;
+      if(a===null&&!D[id])return;rows.push(`${bn(n)}. ${q.q} — ${a===null?'উত্তর দেওয়া হয়নি':a}`+(D[id]?`\n   বিবরণ: ${D[id]}`:''))});
+    if(rows.length){L.push('','【'+s.t+'】');L.push(...rows)}});
+  L.push('','ruqyah-fast-test.netlify.app');return L.join('\n')}
+// ---- ফলাফলের ছবি: প্রতিবার একই নকশায় ক্যানভাসে আঁকা ----
+async function resultImage(R,top){
+  try{await Promise.all(['700 48px "Hind Siliguri"','500 30px "Hind Siliguri"','700 52px "Noto Serif Bengali"'].map(f=>document.fonts.load(f)))}catch(e){}
+  const W=1080,pad=64,rowH=CONFIG.hideBars?120:132,col=(CH.find(c=>c.name===T.name||(c.sub||[]).some(x=>x.name===T.name))||{}).c||'#0f5a46';
+  const hh=ONLY()?250:200,H=hh+210+R.length*rowH+260;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  const F=(w,sz,fam)=>`${w} ${sz}px "${fam||'Hind Siliguri'}", sans-serif`;
+  const rr=(X,Y,w,h,r)=>{x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)};
+  const fit=(t,max,w,sz,fam)=>{let z=sz;x.font=F(w,z,fam);while(x.measureText(t).width>max&&z>20){z-=2;x.font=F(w,z,fam)}};
+  x.fillStyle='#f4f7f5';x.fillRect(0,0,W,H);
+  x.fillStyle=col;x.fillRect(0,0,W,hh);
+  x.fillStyle='rgba(255,255,255,.85)';x.font=F(600,30);x.textBaseline='alphabetic';x.fillText('ফলাফল',pad,82);
+  x.fillStyle='#fff';fit(T.ask,W-pad*2,700,56,'Noto Serif Bengali');x.fillText(T.ask,pad,152);
+  if(ONLY()){x.font=F(600,30);const t='শুধু '+partName(ONLY()[0])+' যাচাই';const tw=x.measureText(t).width;x.fillStyle='rgba(255,255,255,.22)';rr(pad,180,tw+40,48,24);x.fill();x.fillStyle='#fff';x.fillText(t,pad+20,214)}
+  let y=hh+60;x.fillStyle='#14211d';x.font=F(700,34);const d=new Date();
+  x.fillText(P.name||'',pad,y);x.font=F(500,28);x.fillStyle='#5b6b65';x.textAlign='right';x.fillText('তারিখ: '+bn(d.getDate())+'/'+bn(d.getMonth()+1)+'/'+bn(d.getFullYear()),W-pad,y);x.textAlign='left';
+  y+=50;x.fillText('রোগীর আইডি: ',pad,y);const iw=x.measureText('রোগীর আইডি: ').width;x.font='700 30px ui-monospace, Menlo, monospace';x.fillStyle=col;x.fillText(pid(),pad+iw,y);
+  y+=50;x.strokeStyle='#dfe7e3';x.lineWidth=2;x.beginPath();x.moveTo(pad,y);x.lineTo(W-pad,y);x.stroke();y+=40;
+  R.forEach(r=>{x.fillStyle='#14211d';x.font=F(700,34);x.fillText(r.t,pad,y+34);
+    x.textAlign='right';x.font=F(700,34);x.fillStyle=r.c;x.fillText(CONFIG.hideBars?`${bn(r.sum)}/${bn(r.n)}`:`${bn(r.p)}% · ${level(r.p)}`,W-pad,y+34);x.textAlign='left';
+    const p=CONFIG.hideBars?(r.n?r.sum/r.n:0):r.p/100;x.fillStyle='#e3ebe7';rr(pad,y+56,W-pad*2,26,13);x.fill();if(p>0){x.fillStyle=r.c;rr(pad,y+56,Math.max(26,(W-pad*2)*p),26,13);x.fill()}
+    y+=rowH});
+  y+=10;x.fillStyle='#5b6b65';x.font=F(500,26);
+  ['এটি প্রাথমিক ধারণা, নিশ্চিত রোগনির্ণয় নয়। রাকির সাথে কথা বলার সময়','রোগীর আইডি বলুন। ডাক্তারের চিকিৎসাও চালিয়ে যান।'].forEach(t=>{x.fillText(t,pad,y);y+=40});
+  x.fillStyle=col;x.fillRect(0,H-110,W,110);x.fillStyle='#fff';x.font=F(700,32);x.fillText('রুকইয়াহ ফাস্ট টেস্ট',pad,H-46);
+  x.textAlign='right';x.font=F(500,28);x.fillText('ruqyah-fast-test.netlify.app',W-pad,H-46);x.textAlign='left';
+  return await new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png'))}
 function go(n){stopRec();step=Math.max(0,Math.min(V().length+1,n));if(step>0)pid();save();drawTabs();
   if(step===0)intro();else if(step<=V().length)section(step-1);else result();
   window.scrollTo({top:0,behavior:'smooth'})}
