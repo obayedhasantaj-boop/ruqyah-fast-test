@@ -280,3 +280,11 @@ body.st0 .tabs,body.st0 .bar{display:none}
 .sech i{font-style:normal;font-size:14px;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;display:inline-flex;align-items:center;gap:5px}
 .sech .ico{width:16px;height:16px}
 .sesc em{display:block;text-align:center;font-style:normal;font-weight:700;background:#ffd98a;color:#0f3d32;border-radius:12px;padding:11px}
+/* নিচে বাঁদিকের WhatsApp বোতাম */
+.fab{position:fixed;left:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:0;height:52px;min-width:52px;padding:0 13px;border-radius:26px;background:#8a958f;color:#fff;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .2s,background .2s,gap .2s}
+body.hasapp .fab{bottom:calc(104px + env(safe-area-inset-bottom))}
+.fab svg{width:26px;height:26px;flex:none;fill:currentColor}
+.fab .fabt{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .25s}
+.fab .fabt b{display:block;font-size:15px;line-height:1.2}.fab .fabt small{display:block;font-size:13px;opacity:.9}
+.fab.open{background:#1fa855;transform:translateY(-10px);gap:10px;padding-right:18px}
+.fab.open .fabt{max-width:220px}

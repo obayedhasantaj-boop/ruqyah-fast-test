@@ -348,6 +348,7 @@ function section(i){
 function level(p){return p>=75?'খুব বেশি':p>=50?'বেশি':p>=25?'মাঝারি':'কম'}
 function result(){
   const R=RESv().map(r=>{let sum=0,n=0;SCv().forEach(s=>s.q.forEach((q,j)=>{if(q.cat===r.k){const w=q.w||1,mx=s.opts?Math.max(...s.opts.map(o=>o[1])):2;n+=w*mx;sum+=(A[s.k+j]||0)*w}}));return {...r,p:n?Math.round(sum/n*100):0,sum,n}});
+  LASTR=R;
   const IS=S.filter(s=>s.info&&vis(s));const info=IS.flatMap(s=>s.q.map((q,j)=>A[s.k+j]?`• ${q.q} — ${A[s.k+j]}`:'').filter(Boolean));
   const unchk=IS.flatMap(s=>s.q.filter((q,j)=>q.check&&A[s.k+j]==='না').map(q=>q.short||q.q));
   const top=[...R].sort((a,b)=>b.p-a.p)[0];
@@ -366,7 +367,7 @@ function result(){
   <div class="acts"><button type="button" class="act" id="dl">${ICO('download')}<span>ফলাফলের ছবি<small>ডাউনলোড করুন</small></span></button><button type="button" class="act" id="sh">${ICO('share')}<span>প্রশ্ন ও উত্তর<small>শেয়ার বা কপি করুন</small></span></button></div><p class="warn" id="wn" style="color:var(--grn)"></p>
   ${planHTML}
   ${S.filter(s=>s.side&&s.note&&vis(s)).map(s=>s.note({A,s,bn,esc,tests:CONFIG.tests||[]})).join('')}
-  ${CT.whatsapp?`<div class="cta"><h3>${esc(CT.title||'')}</h3>
+  ${CT.whatsapp&&CT.cta!==false?`<div class="cta"><h3>${esc(CT.title||'')}</h3>
    <a class="wa" target="_blank" rel="noopener" href="${wa(`আসসালামু আলাইকুম।${P.name?' আমি '+P.name+'।':''} আমি ${T.ask} দিয়েছি${ONLY()?', শুধু '+partName(ONLY()[0])+' যাচাই করেছি':''}। আমার ফলাফল:\n${R.map(r=>`${r.t}: ${bn(r.p)}%`).join('\n')}\n\nআমি এ বিষয়ে পরামর্শ চাই।`)}">${WA}<span>${esc(CT.talk||'')}</span></a>
    ${CT.webinar?`<a class="wa alt" target="_blank" rel="noopener" href="${wa(`আসসালামু আলাইকুম।${P.name?' আমি '+P.name+'।':''} আমি ফ্রি রুকইয়াহ ওয়েবিনারে যোগ দিতে চাই। অনুগ্রহ করে লিংকটি পাঠান।`)}">${WA}<span>${esc(CT.webinar)}</span></a>
    <p>${esc(CT.webinarNote||'')}</p>`:''}</div>`:''}
@@ -469,5 +470,15 @@ function appBar(){const el=document.getElementById('appbar');if(!APP.show)return
   el.classList.remove('hide');document.body.classList.add('hasapp');
   const im=el.querySelector('img');if(im){im.onerror=()=>im.remove();if(im.complete&&!im.naturalWidth)im.remove()}}
 appBar();
+// ---- নিচে বাঁদিকে WhatsApp বোতাম: প্রথম চাপে খোলে, দ্বিতীয় চাপে WhatsApp ----
+let LASTR=null;
+function fab(){if(!CT.whatsapp||CT.fab===false)return;const b=document.createElement('a');b.className='fab';b.target='_blank';b.rel='noopener';b.href='#';
+  b.setAttribute('aria-label','WhatsApp-এ যোগাযোগ করুন');b.innerHTML=`${WA}<span class="fabt"><b>WhatsApp-এ কথা বলুন</b><small>${waLocal()}</small></span>`;
+  document.body.appendChild(b);
+  b.onclick=e=>{if(!b.classList.contains('open')){e.preventDefault();b.classList.add('open');return}
+    const onRes=step>V().length&&LASTR,R=onRes?LASTR:[];
+    b.href=wa(`আসসালামু আলাইকুম।${P.name?' আমি '+P.name+'।':''}${onRes?` আমি ${T.ask} দিয়েছি। আমার ফলাফল:\n${R.map(r=>r.t+': '+bn(r.p)+'%').join('\n')}\n\n`:' '}আমি আপনাদের সাথে কথা বলতে চাই।`)};
+  document.addEventListener('click',e=>{if(!b.contains(e.target))b.classList.remove('open')})}
+fab();
 go(step);
 }
