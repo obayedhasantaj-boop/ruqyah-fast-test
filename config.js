@@ -10,7 +10,7 @@ window.CONFIG={
 // show: true দেখাবে, false লুকাবে
 // icon: অ্যাপের ছবি (images ফোল্ডারে রাখুন, বর্গাকার, যেমন ৫১২×৫১২)। ছবি না থাকলে ডিফল্ট আইকন দেখাবে।
 // link: Play Store-এর লিংক। খালি ('') থাকলে "শীঘ্রই আসছে" দেখাবে।
-app:{show:true,name:'Quran Shikkha With Raqi',text:'৩০ দিনে শুদ্ধ করে কোরআন পড়া শিখুন',svg:'quran',c:'#7a1f2b',g:'#f3d58a',btn:'শুরু করুন',link:'https://quran-shikkha.obayedhasantaj.workers.dev/'},
+app:{show:true,name:'Quran Shikkha With Raqi',text:'৩০ দিনে শুদ্ধ করে কোরআন পড়া শিখুন',icon:'images/quran-icon.png',svg:'quran',c:'#7a1f2b',g:'#f3d58a',btn:'শুরু করুন',link:'https://quran-shikkha.obayedhasantaj.workers.dev/'},
 
 // ---------- লগইন ----------
 // on: true হলে শুরুতে WhatsApp নম্বর আর ৪ সংখ্যার পিন চাইবে
