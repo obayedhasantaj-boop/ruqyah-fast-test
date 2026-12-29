@@ -192,3 +192,7 @@ window.sessionDates=function(n){const S=(window.CONFIG||{}).session||{},day=S.da
  return out};
 window.sessionLabel=function(x){const bn=n=>String(n).replace(/\d/g,c=>'০১২৩৪৫৬৭৮৯'[c]),D=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'],M=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
  const h12=x.h>12?x.h-12:x.h;return {date:`${D[x.d.getDay()]}, ${bn(x.d.getDate())} ${M[x.d.getMonth()]}`,time:`বাদ মাগরিব (সন্ধ্যা আনুমানিক ${bn(h12)}:${bn(String(x.m).padStart(2,'0'))})`}};
+
+// ---------- Supabase (অ্যাডমিন প্যানেল ও রাকি সিস্টেম) ----------
+// publishable key ব্রাউজারে রাখা নিরাপদ; secret key কখনো এখানে রাখবেন না
+window.SUPABASE={url:'https://vishfzjfwecldqahygzg.supabase.co',key:'sb_publishable_VinhMUSWZ_wpq7i4kw5mCQ_LBBl0iGl'};
