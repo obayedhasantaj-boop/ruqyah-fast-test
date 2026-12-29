@@ -43,7 +43,7 @@ contact:{whatsapp:'8801903554172',cta:false,fab:true,title:'পরবর্ত�
 
 // ---------- রুকইয়াহ কমিউনিটি (ফলাফল পেজে) ----------
 // লিংক খালি থাকলে বাটন দেখাবে, তবে "শীঘ্রই আসছে" লেখা থাকবে
-community:{label:'রুকইয়াহ কমিউনিটিতে যুক্ত হন',facebook:'',whatsapp:'https://chat.whatsapp.com/HWRiEzMuEIc6I9BSJOFCP5'},
+community:{label:'রুকইয়াহ কমিউনিটিতে যুক্ত হন',facebook:'https://www.facebook.com/share/g/1P86ZuRkD9/',whatsapp:'https://chat.whatsapp.com/HWRiEzMuEIc6I9BSJOFCP5'},
 
 // ---------- অন্য টেস্টের লিংক ----------
 // ---------- এই টেস্ট ----------
