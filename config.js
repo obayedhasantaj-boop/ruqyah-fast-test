@@ -178,3 +178,17 @@ window.toSheet=function(form,data){try{if(!window.SHEET_HOOK)return;
  const F=['pid','name','phone','test','only','top','scores','qa','notes','info','prev','day','feel','raqi','finding','findingText','level','note','date','who','method','from','trx','code','fee'];
  const o={form:form,time:new Date().toISOString()};F.forEach(k=>{const v=data&&data[k];o[k]=v==null?'':String(v)});
  fetch(window.SHEET_HOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(o).toString(),keepalive:true}).catch(()=>{})}catch(e){}};
+
+// ---------- গ্রুপ সেশনের তারিখ: সামনের n টি সেশন, ঢাকার আনুমানিক মাগরিবের সময়সহ ----------
+// সেশনের দিনে মাগরিবের ১ ঘণ্টা পর পর্যন্ত সেই দিনের সেশন দেখায়, তারপর পরের সপ্তাহেরটা।
+window.sessionDates=function(n){const S=(window.CONFIG||{}).session||{},day=S.day==null?5:S.day,rad=Math.PI/180;
+ const sunset=d=>{const N=Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5),lat=23.8103,lng=90.4125,lh=lng/15,t=N+(18-lh)/24,M=0.9856*t-3.289;
+  let L=(M+1.916*Math.sin(M*rad)+0.020*Math.sin(2*M*rad)+282.634+360)%360,RA=(Math.atan(0.91764*Math.tan(L*rad))/rad+360)%360;
+  RA=(RA+Math.floor(L/90)*90-Math.floor(RA/90)*90)/15;const sd=0.39782*Math.sin(L*rad),cd=Math.cos(Math.asin(sd));
+  const H=Math.acos((Math.cos(90.833*rad)-sd*Math.sin(lat*rad))/(cd*Math.cos(lat*rad)))/rad/15,UT=(H+RA-0.06571*t-6.622-lh+48)%24;return (UT+6)%24};
+ const now=new Date(),out=[];let d=new Date(now.getFullYear(),now.getMonth(),now.getDate());d.setDate(d.getDate()+(day-d.getDay()+7)%7);
+ for(let i=0;out.length<n&&i<n+2;i++){const h=sunset(d)+3/60,hh=Math.floor(h),mm=Math.round((h-hh)*60);
+  const end=new Date(d);end.setHours(hh+1,mm,0,0);if(end>now)out.push({d:new Date(d),h:hh,m:mm});d.setDate(d.getDate()+7)}
+ return out};
+window.sessionLabel=function(x){const bn=n=>String(n).replace(/\d/g,c=>'০১২৩৪৫৬৭৮৯'[c]),D=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'],M=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+ const h12=x.h>12?x.h-12:x.h;return {date:`${D[x.d.getDay()]}, ${bn(x.d.getDate())} ${M[x.d.getMonth()]}`,time:`বাদ মাগরিব (সন্ধ্যা আনুমানিক ${bn(h12)}:${bn(String(x.m).padStart(2,'0'))})`}};

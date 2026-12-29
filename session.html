@@ -95,7 +95,7 @@ a.cal{display:block;text-align:center;margin-top:10px;min-height:48px;line-heigh
 <label class="f" for="ph">WhatsApp নম্বর</label><input type="tel" id="ph" name="phone" inputmode="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required>
 <label class="f">কার জন্য সেশন?</label>
 <div class="ch"><label><input type="radio" name="who" value="পুরুষ"><span>পুরুষ</span></label><label><input type="radio" name="who" value="নারী"><span>নারী</span></label><label><input type="radio" name="who" value="শিশু (অভিভাবকসহ)"><span>শিশু (অভিভাবকসহ)</span></label></div>
-<label class="f" for="dt">কোন দিনের সেশন</label><select id="dt" name="date"></select>
+<label class="f" for="dt">কোন দিনের সেশন (সামনের ৪ সপ্তাহ)</label><select id="dt" name="date"></select>
 <input type="hidden" name="method" id="method" value="bKash">
 <div id="paid"><label class="f" for="fr">যে bKash নম্বর থেকে পাঠিয়েছেন</label><input type="tel" id="fr" name="from" inputmode="tel" placeholder="01XXXXXXXXX">
 <label class="f" for="tx">ট্রানজ্যাকশন আইডি (TrxID)</label><input type="text" id="tx" name="trx" autocomplete="off" autocapitalize="characters" placeholder="যেমন 9L7A2B3C4D"></div>
@@ -117,13 +117,11 @@ if(!S.show){mc.innerHTML='<div class="closed">এই মুহূর্তে �
 document.getElementById('tt').textContent=S.title||'লাইভ রুকইয়াহ গ্রুপ সেশন';document.title=S.title||document.title;
 document.getElementById('ab').textContent=S.about||'';
 // পরের ৪টি সেশনের তারিখ (আজ সেই দিন হলে আজকেরটাও, দুপুর ৩টা পর্যন্ত)
-const now=new Date(),ds=[];let d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-let add=(S.day-d.getDay()+7)%7;if(add===0&&now.getHours()>=15)add=7;d.setDate(d.getDate()+add);
-for(let i=0;i<4;i++){ds.push(new Date(d));d.setDate(d.getDate()+7)}
+const SD=(window.sessionDates?window.sessionDates(4):[]),ds=SD.map(x=>x.d),LB=SD.map(x=>window.sessionLabel(x));
 const fmt=x=>`${D[x.getDay()]}, ${bn(x.getDate())} ${M[x.getMonth()]} ${bn(x.getFullYear())}`;
 const iso=x=>`${x.getFullYear()}${String(x.getMonth()+1).padStart(2,'0')}${String(x.getDate()).padStart(2,'0')}`;
-document.getElementById('dt').innerHTML=ds.map(x=>{const y=new Date(x);y.setDate(y.getDate()+1);return `<option data-d="${iso(x)}/${iso(y)}">${fmt(x)}</option>`}).join('');
-document.getElementById('inf').innerHTML=`<b>দিন</b><span>প্রতি ${D[S.day]} ${S.time||''}</span><b>পরের সেশন</b><span>${fmt(ds[0])}</span><b>কোথায়</b><span>অনলাইনে, ${S.platform||''}</span><b>এন্ট্রি ফি</b><span><strong>${bn(S.fee)} টাকা</strong> (প্রতি সেশন)</span>${S.seats?`<b>আসন</b><span>প্রতি সেশনে ${bn(S.seats)} জন</span>`:''}`;
+document.getElementById('dt').innerHTML=SD.map((x,k)=>{const y=new Date(x.d);y.setDate(y.getDate()+1);return `<option data-d="${iso(x.d)}/${iso(y)}">${fmt(x.d)} — ${LB[k].time}</option>`}).join('');
+document.getElementById('inf').innerHTML=`<b>দিন</b><span>প্রতি ${D[S.day]} ${S.time||''}</span><b>পরের সেশন</b><span>${fmt(ds[0])}<br><small>${LB[0].time}</small></span><b>কোথায়</b><span>অনলাইনে, ${S.platform||''}</span><b>এন্ট্রি ফি</b><span><strong>${bn(S.fee)} টাকা</strong> (প্রতি সেশন)</span>${S.seats?`<b>আসন</b><span>প্রতি সেশনে ${bn(S.seats)} জন</span>`:''}`;
 const soon=S.soon||[];
 const waL=t=>'https://wa.me/'+(CT.whatsapp||'')+'?text='+encodeURIComponent(t);
 const pay=document.getElementById('pay');
