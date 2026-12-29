@@ -10,7 +10,7 @@ window.CONFIG={
 // show: true দেখাবে, false লুকাবে
 // icon: অ্যাপের ছবি (images ফোল্ডারে রাখুন, বর্গাকার, যেমন ৫১২×৫১২)। ছবি না থাকলে ডিফল্ট আইকন দেখাবে।
 // link: Play Store-এর লিংক। খালি ('') থাকলে "শীঘ্রই আসছে" দেখাবে।
-app:{show:true,name:'কোরআন শিক্ষা উইথ রাকি',text:'৩০ দিনে শুদ্ধ করে কোরআন পড়া শিখুন',svg:'quran',c:'#7a1f2b',g:'#f3d58a',btn:'শুরু করুন',link:'https://quran-shikkha.obayedhasantaj.workers.dev/'},
+app:{show:true,name:'Quran Shikkha With Raqi',text:'৩০ দিনে শুদ্ধ করে কোরআন পড়া শিখুন',svg:'quran',c:'#7a1f2b',g:'#f3d58a',btn:'শুরু করুন',link:'https://quran-shikkha.obayedhasantaj.workers.dev/'},
 
 // ---------- লগইন ----------
 // on: true হলে শুরুতে WhatsApp নম্বর আর ৪ সংখ্যার পিন চাইবে
@@ -73,7 +73,7 @@ tests:[
 // link: ব্যানারে চাপলে যে লিংকে যাবে ('' রাখলে কোথাও যাবে না)
 // t: বড় লেখা, s: ছোট লেখা, c: রঙ
 banners:{
- intro:{link:'https://quran-shikkha.obayedhasantaj.workers.dev/',k:'কোরআন শিক্ষা উইথ রাকি',t:'৩০ দিনে কোরআন শিখুন',s:'শুদ্ধ উচ্চারণে, উস্তাদের তত্ত্বাবধানে',btn:'ভর্তি হোন →',c:'#7a1f2b',g:'#f3d58a',cls:'quranad',ic:'quran,cal30'},
+ intro:{link:'https://quran-shikkha.obayedhasantaj.workers.dev/',k:'Quran Shikkha With Raqi',t:'৩০ দিনে কোরআন শিখুন',s:'শুদ্ধ উচ্চারণে, উস্তাদের তত্ত্বাবধানে',btn:'ভর্তি হোন →',c:'#7a1f2b',g:'#f3d58a',cls:'quranad',ic:'quran,cal30'},
  sihr:{img:'banners/sihr.jpg',link:'',t:'জাদুর সমস্যায় সঠিক রুকইয়াহ',s:'অভিজ্ঞ রাকির তত্ত্বাবধানে চিকিৎসা',c:'#8e44ad',ic:'chain,shield'},
  jinn:{img:'banners/jinn.jpg',link:'',t:'জিনের ক্ষতি থেকে হেফাজত',s:'প্রতিদিনের মাসনুন আমল শিখুন',c:'#2c3e8f',ic:'moon,shield'},
  ayn:{img:'banners/ayn.jpg',link:'',t:'বদনজর থেকে বাঁচার উপায়',s:'সকাল-সন্ধ্যার জিকির নিয়মিত করুন',c:'#c0392b',ic:'eye,shield'},
