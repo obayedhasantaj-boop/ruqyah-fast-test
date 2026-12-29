@@ -206,10 +206,39 @@ function pid(){if(!A._id){const d=new Date(),m=new Date(d.getFullYear(),d.getMon
 const waLocal=()=>{const d=String(CT.whatsapp||'').replace(/\D/g,'');const l=d.startsWith('880')?'0'+d.slice(3):d;return l.length===11?l.slice(0,5)+'-'+l.slice(5):l};
 const wa=t=>'https://wa.me/'+String(CT.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent((A._id?'রোগীর আইডি: '+A._id+'\n':'')+t);
 const WA='<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>';
+const BI={
+quran:'<path d="M12 7c-2.6-1.8-5.5-2.2-8-1.6v12c2.5-.6 5.4-.2 8 1.6 2.6-1.8 5.5-2.2 8-1.6v-12c-2.5-.6-5.4-.2-8 1.6Z"/><path d="M12 7v12"/><path d="m5 21 7-3 7 3"/>',
+cal30:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><text x="12" y="18.3" text-anchor="middle" font-size="7.2" font-weight="700" fill="currentColor" stroke="none" font-family="Hind Siliguri,sans-serif">৩০</text>',
+shield:'<path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6Z"/><path d="m9 12 2.2 2.2L15.5 10"/>',
+eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+noeye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path d="M4 20 20 4"/>',
+moon:'<path d="M15 3.5a8.5 8.5 0 1 0 5.5 14.6A9.5 9.5 0 1 1 15 3.5Z"/><path d="m17 7 .8 1.7 1.8.2-1.4 1.2.4 1.9-1.6-1-1.6 1 .4-1.9-1.4-1.2 1.8-.2Z"/>',
+chain:'<path d="M9.5 14.5 8 16a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 5 0"/><path d="m14.5 9.5 1.5-1.5a3.5 3.5 0 0 1 5 5l-3 3a3.5 3.5 0 0 1-5 0"/><path d="M10 4V2M14 22v-2M4 10H2M22 14h-2"/>',
+sunmoon:'<circle cx="8" cy="9" r="3.2"/><path d="M8 2.8v1.3M8 13.9v1.3M1.8 9h1.3M12.9 9h1.3M3.6 4.6l.9.9M11.5 12.5l.9.9M3.6 13.4l.9-.9M11.5 5.5l.9-.9"/><path d="M19.5 13.5a4.5 4.5 0 1 1-4.7-5 3.6 3.6 0 0 0 4.7 5Z"/>',
+brain:'<path d="M9 4.5A3 3 0 0 0 4.5 7a3 3 0 0 0-1 5.2A3.2 3.2 0 0 0 6 17.5a3 3 0 0 0 6 .5V6a2.5 2.5 0 0 0-3-1.5Z"/><path d="M15 4.5A3 3 0 0 1 19.5 7a3 3 0 0 1 1 5.2 3.2 3.2 0 0 1-2.5 5.3 3 3 0 0 1-6 .5"/>',
+home:'<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/>',
+heart:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>',
+hands:'<path d="M11 21v-6.5L7.8 9.6a1.4 1.4 0 0 0-2.5 1.2l1.3 3.4"/><path d="M5.3 10.8 4 6.5a1.3 1.3 0 0 0-2.5.6L3 13.5c.5 2.2 2 4 4 5l1.5.8V21"/><path d="M13 21v-6.5l3.2-4.9a1.4 1.4 0 0 1 2.5 1.2l-1.3 3.4"/><path d="M18.7 10.8 20 6.5a1.3 1.3 0 0 1 2.5.6L21 13.5c-.5 2.2-2 4-4 5l-1.5.8V21"/>',
+cross:'<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/>',
+cup:'<path d="M6.5 9h11l-1.3 9a2.6 2.6 0 0 1-2.6 2.2h-3.2A2.6 2.6 0 0 1 7.8 18Z"/><path d="M5 9h14"/><path d="M10 9V6h4v3"/><path d="M12 6V3"/>',
+raqi:'<circle cx="12" cy="7.5" r="3.5"/><path d="M5 20.5c.6-4 3.4-6.5 7-6.5s6.4 2.5 7 6.5"/><path d="M8.5 5.2C9 3.5 10.4 2.6 12 2.6s3 .9 3.5 2.6"/>',
+family:'<circle cx="8" cy="7" r="2.6"/><circle cx="16.5" cy="8" r="2.2"/><path d="M3.5 19c.4-3.4 2.2-5.4 4.5-5.4s4.1 2 4.5 5.4"/><path d="M12.8 19c.4-2.8 1.8-4.4 3.7-4.4s3.3 1.6 3.7 4.4"/>',
+rings:'<circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="m13.5 4 1.5 2.5L16.5 4"/>',
+baby:'<circle cx="12" cy="12" r="8.5"/><path d="M9 10.5h.01M15 10.5h.01"/><path d="M9.5 14.5a3.5 3.5 0 0 0 5 0"/><path d="M12 3.5c-1 1-1 2.3 0 3"/>',
+bag:'<rect x="3.5" y="7.5" width="17" height="12.5" rx="2"/><path d="M9 7.5V5.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5.5v2"/><path d="M3.5 12.5h17"/>',
+shop:'<path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 11.5V20h13v-8.5"/><path d="M10 20v-4.5h4V20"/>',
+coin:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 9.8c0-1.2 1.1-1.8 2.5-1.8s2.5.6 2.5 1.7c0 2.6-5 1.4-5 4.3 0 1 1.1 1.8 2.5 1.8s2.5-.6 2.5-1.8"/>',
+bed:'<path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.6"/><path d="M14.5 4.5h3l-3 3h3"/>',
+plane:'<path d="M21 3 3 10.5l7 2.5 2.5 7Z"/><path d="m10 13 4.5-4.5"/>',
+book:'<path d="M5 4.5h11.5a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2Z"/><path d="M5 18a2 2 0 0 1 2-2h11.5"/><path d="M9 8.5h6"/>',
+leaf:'<path d="M5 19C4 11 9 5 19.5 4.5 19.5 14 14 19 5 19Z"/><path d="M5 19 13 11"/>',
+},bico=n=>`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BI[n]||''}</svg>`;
 function banner(k,big,stick){const a=AD[k];if(!a)return '';const tag=a.link?'a':'div';
   const href=a.link==='wa'?wa((a.wa||'আসসালামু আলাইকুম। '+a.t+' সম্পর্কে জানতে চাই।')+'\n(ব্যানার: '+(T.ask||'')+' · '+k+')'):a.link;
-  return `<${tag} class="ad ${big?'adbig':''} ${stick?'stick':''}" ${a.link?`href="${esc(href)}" target="_blank" rel="noopener"`:''} style="--ac:${a.c}">
-  <div class="adph"><strong>${esc(a.t)}</strong><span>${esc(a.s)}</span></div>
+  const ic=(a.ic||'').split(',').map(x=>x.trim()).filter(x=>BI[x]);
+  return `<${tag} class="ad ${big?'adbig':''} ${stick?'stick':''} ${ic.length?'hasic':''} ${a.cls||''}" ${a.link?`href="${esc(href)}" target="_blank" rel="noopener"`:''} style="--ac:${a.c}${a.g?';--ag:'+a.g:''}">
+  ${ic.length?`<div class="adic">${ic.map((n,i)=>`<span class="i${i}">${bico(n)}</span>`).join('')}</div>`:''}
+  <div class="adph">${a.k?`<small>${esc(a.k)}</small>`:''}<strong>${esc(a.t)}</strong><span>${esc(a.s)}</span>${a.btn?`<b class="adbtn">${esc(a.btn)}</b>`:''}</div>
   ${a.img?`<img src="${esc(a.img)}" alt="${esc(a.t)}">`:''}</${tag}>`}
 function bindAds(){card.querySelectorAll('.ad img').forEach(i=>{i.onerror=()=>i.remove();if(i.complete&&!i.naturalWidth)i.remove()})}
 const IC={ok:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',pen:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
@@ -465,11 +494,11 @@ function go(n){stopRec();step=Math.max(0,Math.min(V().length+1,n));if(step>0)pid
 function appBar(){const el=document.getElementById('appbar');if(!APP.show)return;
   const tag=APP.link?'a':'div';
   el.innerHTML=`<${tag} class="appin" ${APP.link?`href="${esc(APP.link)}" target="_blank" rel="noopener"`:''}>
-  <span class="appic"><span class="appdef" aria-hidden="true"><svg viewBox="0 0 48 48" width="30" height="30"><path d="M30 10a14 14 0 1 0 8 25.5A16 16 0 1 1 30 10Z" fill="#fff"/><path d="m33 15 1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.4Z" fill="#f2c062"/></svg></span>
+  <span class="appic"><span class="appdef" aria-hidden="true" ${APP.c?`style="background:${APP.c}"`:''}>${APP.svg&&BI[APP.svg]?`<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="${APP.g||'#fff'}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${BI[APP.svg]}</svg>`:`<svg viewBox="0 0 48 48" width="30" height="30"><path d="M30 10a14 14 0 1 0 8 25.5A16 16 0 1 1 30 10Z" fill="#fff"/><path d="m33 15 1.6 3.4 3.7.4-2.8 2.5.8 3.7-3.3-1.9-3.3 1.9.8-3.7-2.8-2.5 3.7-.4Z" fill="#f2c062"/></svg>`}</span>
   ${APP.icon?`<img src="${esc(APP.icon)}" alt="">`:''}
-  <span class="dl" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m6 11 6 6 6-6"/><path d="M5 21h14"/></svg></span></span>
+  ${APP.btn?'':`<span class="dl" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="m6 11 6 6 6-6"/><path d="M5 21h14"/></svg></span>`}</span>
   <span class="apt"><strong>${esc(APP.name||'')}</strong><small>${esc(APP.text||'')}</small></span>
-  <span class="appbtn">${APP.link?'ডাউনলোড':'শীঘ্রই আসছে'}</span></${tag}>`;
+  <span class="appbtn" ${APP.c&&APP.link?`style="background:${APP.c}"`:''}>${APP.link?(APP.btn||'ডাউনলোড'):'শীঘ্রই আসছে'}</span></${tag}>`;
   el.classList.remove('hide');document.body.classList.add('hasapp');
   const im=el.querySelector('img');if(im){im.onerror=()=>im.remove();if(im.complete&&!im.naturalWidth)im.remove()}}
 appBar();

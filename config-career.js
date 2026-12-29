@@ -14,12 +14,12 @@ results:[
 ],
 
 banners:Object.assign({},CONFIG.banners,{
- cg:{img:'banners/cg.jpg',link:'',t:'রিজিক আল্লাহর হাতে',s:'চেষ্টা আর তাওয়াক্কুল একসাথে',c:'#0f5a46'},
- cj:{img:'banners/cj.jpg',link:'',t:'ইন্টারভিউর আগে',s:'নিজের ওপর রুকইয়াহ পড়ে বের হোন',c:'#8e44ad'},
- cs:{img:'banners/cs2.jpg',link:'',t:'পড়ায় মন বসে না?',s:'পড়ার আগে আয়াতুল কুরসি',c:'#2c3e8f'},
- ca:{img:'banners/ca.jpg',link:'',t:'বিদেশ যাওয়ার আগে',s:'নিবন্ধিত এজেন্সি যাচাই করুন',c:'#d35400'},
- cn:{img:'banners/cn.jpg',link:'',t:'নিজের সুরক্ষা',s:'সকাল-সন্ধ্যার আমল নিয়মিত',c:'#c0392b'},
- ci:{img:'banners/ci2.jpg',link:'',t:'অভিজ্ঞ রাকির পরামর্শ',s:'চেষ্টা ও রুকইয়াহ একসাথে',c:'#0f5a46'}
+ cg:{img:'banners/cg.jpg',link:'',t:'রিজিক আল্লাহর হাতে',s:'চেষ্টা আর তাওয়াক্কুল একসাথে',c:'#0f5a46',ic:'bag,hands'},
+ cj:{img:'banners/cj.jpg',link:'',t:'ইন্টারভিউর আগে',s:'নিজের ওপর রুকইয়াহ পড়ে বের হোন',c:'#8e44ad',ic:'bag,shield'},
+ cs:{img:'banners/cs2.jpg',link:'',t:'পড়ায় মন বসে না?',s:'পড়ার আগে আয়াতুল কুরসি',c:'#2c3e8f',ic:'book,quran'},
+ ca:{img:'banners/ca.jpg',link:'',t:'বিদেশ যাওয়ার আগে',s:'নিবন্ধিত এজেন্সি যাচাই করুন',c:'#d35400',ic:'plane,shield'},
+ cn:{img:'banners/cn.jpg',link:'',t:'নিজের সুরক্ষা',s:'সকাল-সন্ধ্যার আমল নিয়মিত',c:'#c0392b',ic:'sunmoon,shield'},
+ ci:{img:'banners/ci2.jpg',link:'',t:'অভিজ্ঞ রাকির পরামর্শ',s:'চেষ্টা ও রুকইয়াহ একসাথে',c:'#0f5a46',ic:'raqi,quran'}
 }),
 
 sections:[

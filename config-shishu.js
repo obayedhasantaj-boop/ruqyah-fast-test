@@ -19,15 +19,15 @@ results:[
 ],
 
 banners:Object.assign({},CONFIG.banners,{
- cd0:{img:'banners/cd.jpg',link:'',t:'শিশুর সুরক্ষা',s:'ঘুমের আগে আয়াতুল কুরসি ও তিন কুল পড়ে ফুঁ দিন',c:'#c0392b'},
- cd3:{img:'banners/cd.jpg',link:'',t:'শিশুর সুরক্ষা',s:'ঘুমের আগে আয়াতুল কুরসি ও তিন কুল পড়ে ফুঁ দিন',c:'#c0392b'},
- ci0:{img:'banners/ci.jpg',link:'',t:'শিশুর রুকইয়াহ',s:'নরমভাবে, ভয় না দেখিয়ে',c:'#0f5a46'},
- ci3:{img:'banners/ci.jpg',link:'',t:'শিশুর রুকইয়াহ',s:'নরমভাবে, ভয় না দেখিয়ে',c:'#0f5a46'},
- cd:{img:'banners/cd.jpg',link:'',t:'শিশুর সুরক্ষা',s:'ঘুমের আগে আয়াতুল কুরসি ও তিন কুল পড়ে ফুঁ দিন',c:'#c0392b'},
- ck:{img:'banners/ck.jpg',link:'',t:'কোলের শিশুর যত্ন',s:'প্রশংসায় বলুন মাশাআল্লাহ, বারাকাল্লাহ',c:'#d35400'},
- cb:{img:'banners/cb.jpg',link:'',t:'ভয় পায় বাচ্চা?',s:'ঘুমের আগে একসাথে দোয়া পড়ুন',c:'#2c3e8f'},
- cs:{img:'banners/cs.jpg',link:'',t:'চিকিৎসা ও রুকইয়াহ একসাথে',s:'অভিজ্ঞ রাকির পরামর্শ নিন',c:'#0f5a46'},
- ci:{img:'banners/ci.jpg',link:'',t:'শিশুর রুকইয়াহ',s:'নরমভাবে, ভয় না দেখিয়ে',c:'#0f5a46'}
+ cd0:{img:'banners/cd.jpg',link:'',t:'শিশুর সুরক্ষা',s:'ঘুমের আগে আয়াতুল কুরসি ও তিন কুল পড়ে ফুঁ দিন',c:'#c0392b',ic:'baby,shield'},
+ cd3:{img:'banners/cd.jpg',link:'',t:'শিশুর সুরক্ষা',s:'ঘুমের আগে আয়াতুল কুরসি ও তিন কুল পড়ে ফুঁ দিন',c:'#c0392b',ic:'baby,shield'},
+ ci0:{img:'banners/ci.jpg',link:'',t:'শিশুর রুকইয়াহ',s:'নরমভাবে, ভয় না দেখিয়ে',c:'#0f5a46',ic:'baby,quran'},
+ ci3:{img:'banners/ci.jpg',link:'',t:'শিশুর রুকইয়াহ',s:'নরমভাবে, ভয় না দেখিয়ে',c:'#0f5a46',ic:'baby,quran'},
+ cd:{img:'banners/cd.jpg',link:'',t:'শিশুর সুরক্ষা',s:'ঘুমের আগে আয়াতুল কুরসি ও তিন কুল পড়ে ফুঁ দিন',c:'#c0392b',ic:'baby,shield'},
+ ck:{img:'banners/ck.jpg',link:'',t:'কোলের শিশুর যত্ন',s:'প্রশংসায় বলুন মাশাআল্লাহ, বারাকাল্লাহ',c:'#d35400',ic:'baby,heart'},
+ cb:{img:'banners/cb.jpg',link:'',t:'ভয় পায় বাচ্চা?',s:'ঘুমের আগে একসাথে দোয়া পড়ুন',c:'#2c3e8f',ic:'baby,bed'},
+ cs:{img:'banners/cs.jpg',link:'',t:'চিকিৎসা ও রুকইয়াহ একসাথে',s:'অভিজ্ঞ রাকির পরামর্শ নিন',c:'#0f5a46',ic:'cross,baby'},
+ ci:{img:'banners/ci.jpg',link:'',t:'শিশুর রুকইয়াহ',s:'নরমভাবে, ভয় না দেখিয়ে',c:'#0f5a46',ic:'baby,quran'}
 }),
 
 sections:[

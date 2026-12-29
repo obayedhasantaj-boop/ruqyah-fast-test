@@ -23,8 +23,8 @@ results:[
 ],
 
 banners:Object.assign({},CONFIG.banners,{
- pd:{img:'banners/pd.jpg',link:'',t:'মন ভালো রাখার আমল',s:'সকাল-সন্ধ্যার যিকির ও দোয়া',c:'#5b6b8c'},
- pa:{img:'banners/pa.jpg',link:'',t:'দুশ্চিন্তায় আল্লাহর ওপর ভরসা',s:'হাসবুনাল্লাহু ওয়া নি\'মাল ওয়াকিল',c:'#16a085'}
+ pd:{img:'banners/pd.jpg',link:'',t:'মন ভালো রাখার আমল',s:'সকাল-সন্ধ্যার যিকির ও দোয়া',c:'#5b6b8c',ic:'sunmoon,heart'},
+ pa:{img:'banners/pa.jpg',link:'',t:'দুশ্চিন্তায় আল্লাহর ওপর ভরসা',s:'হাসবুনাল্লাহু ওয়া নি\'মাল ওয়াকিল',c:'#16a085',ic:'hands,leaf'}
 }),
 
 sections:[

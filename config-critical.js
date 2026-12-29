@@ -15,12 +15,12 @@ results:[
 ],
 
 banners:Object.assign({},CONFIG.banners,{
- xd:{img:'banners/xd.jpg',link:'',t:'আগে রোগীর নিরাপত্তা',s:'জরুরি লক্ষণে দেরি না করে হাসপাতালে নিন',c:'#c0392b'},
- xr:{img:'banners/xr.jpg',link:'',t:'রুকইয়াহ শুনিয়ে দেখুন',s:'রোগীর প্রতিক্রিয়া খেয়াল করুন',c:'#0f5a46'},
- xh:{img:'banners/xh.jpg',link:'',t:'অভিজ্ঞ রাকির পরামর্শ',s:'রোগীর ইতিহাস রাকির জন্য গুরুত্বপূর্ণ',c:'#8e44ad'},
- xb:{img:'banners/xb.jpg',link:'',t:'রোগীর পাশে থাকুন',s:'সকাল-সন্ধ্যা পাশে বসে রুকইয়াহ পড়ুন',c:'#2c3e8f'},
- xf:{img:'banners/xf.jpg',link:'',t:'পুরো পরিবারের সুরক্ষা',s:'ঘরে নিয়মিত সূরা বাকারা পড়ুন',c:'#d35400'},
- xi:{img:'banners/xi.jpg',link:'',t:'চিকিৎসা ও রুকইয়াহ একসাথে',s:'কোনোটাই বন্ধ করবেন না',c:'#0f5a46'}
+ xd:{img:'banners/xd.jpg',link:'',t:'আগে রোগীর নিরাপত্তা',s:'জরুরি লক্ষণে দেরি না করে হাসপাতালে নিন',c:'#c0392b',ic:'cross,heart'},
+ xr:{img:'banners/xr.jpg',link:'',t:'রুকইয়াহ শুনিয়ে দেখুন',s:'রোগীর প্রতিক্রিয়া খেয়াল করুন',c:'#0f5a46',ic:'quran,heart'},
+ xh:{img:'banners/xh.jpg',link:'',t:'অভিজ্ঞ রাকির পরামর্শ',s:'রোগীর ইতিহাস রাকির জন্য গুরুত্বপূর্ণ',c:'#8e44ad',ic:'raqi,book'},
+ xb:{img:'banners/xb.jpg',link:'',t:'রোগীর পাশে থাকুন',s:'সকাল-সন্ধ্যা পাশে বসে রুকইয়াহ পড়ুন',c:'#2c3e8f',ic:'hands,heart'},
+ xf:{img:'banners/xf.jpg',link:'',t:'পুরো পরিবারের সুরক্ষা',s:'ঘরে নিয়মিত সূরা বাকারা পড়ুন',c:'#d35400',ic:'family,quran'},
+ xi:{img:'banners/xi.jpg',link:'',t:'চিকিৎসা ও রুকইয়াহ একসাথে',s:'কোনোটাই বন্ধ করবেন না',c:'#0f5a46',ic:'cross,quran'}
 }),
 
 sections:[

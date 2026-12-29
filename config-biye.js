@@ -14,11 +14,11 @@ results:[
 ],
 
 banners:Object.assign({},CONFIG.banners,{
- mg:{img:'banners/mg.jpg',link:'',t:'বিয়ে আল্লাহর নির্ধারিত সময়ে',s:'দোয়া, ধৈর্য আর সঠিক চেষ্টা',c:'#0f5a46'},
- mp:{img:'banners/mp.jpg',link:'',t:'প্রস্তাবে বারবার বাধা?',s:'অভিজ্ঞ রাকির পরামর্শ নিন',c:'#8e44ad'},
- mn:{img:'banners/mn.jpg',link:'',t:'সকাল-সন্ধ্যার আমল',s:'নিজের সুরক্ষা নিজেই করুন',c:'#2c3e8f'},
- mf:{img:'banners/mf.jpg',link:'',t:'পরিবারের সুরক্ষা',s:'ঘরে নিয়মিত সূরা বাকারা',c:'#d35400'},
- mi:{img:'banners/mi.jpg',link:'',t:'তাবিজ-তদবির নয়',s:'কুরআন-সুন্নাহর রুকইয়াহ',c:'#0f5a46'}
+ mg:{img:'banners/mg.jpg',link:'',t:'বিয়ে আল্লাহর নির্ধারিত সময়ে',s:'দোয়া, ধৈর্য আর সঠিক চেষ্টা',c:'#0f5a46',ic:'rings,hands'},
+ mp:{img:'banners/mp.jpg',link:'',t:'প্রস্তাবে বারবার বাধা?',s:'অভিজ্ঞ রাকির পরামর্শ নিন',c:'#8e44ad',ic:'rings,raqi'},
+ mn:{img:'banners/mn.jpg',link:'',t:'সকাল-সন্ধ্যার আমল',s:'নিজের সুরক্ষা নিজেই করুন',c:'#2c3e8f',ic:'sunmoon,shield'},
+ mf:{img:'banners/mf.jpg',link:'',t:'পরিবারের সুরক্ষা',s:'ঘরে নিয়মিত সূরা বাকারা',c:'#d35400',ic:'family,quran'},
+ mi:{img:'banners/mi.jpg',link:'',t:'তাবিজ-তদবির নয়',s:'কুরআন-সুন্নাহর রুকইয়াহ',c:'#0f5a46',ic:'quran,shield'}
 }),
 
 sections:[

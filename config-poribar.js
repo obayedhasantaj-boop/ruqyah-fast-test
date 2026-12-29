@@ -15,11 +15,11 @@ results:[
 ],
 
 banners:Object.assign({},CONFIG.banners,{
- pg:{img:'banners/pg.jpg',link:'',t:'আগে নিরাপত্তা',s:'ঝুঁকি থাকলে আগে নিরাপদ জায়গায় থাকুন',c:'#c0392b'},
- pr:{img:'banners/pr.jpg',link:'',t:'সম্পর্ক রক্ষায় রুকইয়াহ',s:'অভিযোগ নয়, দোয়া ও ধৈর্য',c:'#8e44ad'},
- pp:{img:'banners/pp.jpg',link:'',t:'প্রিয়জনের জন্য দোয়া',s:'অনুপস্থিত ভাইয়ের জন্য দোয়া কবুল হয়',c:'#2c3e8f'},
- pm:{img:'banners/pm.jpg',link:'',t:'আগে নিজের সুরক্ষা',s:'সকাল-সন্ধ্যার আমল নিয়মিত করুন',c:'#d35400'},
- pi:{img:'banners/pi.jpg',link:'',t:'অভিজ্ঞ রাকির পরামর্শ',s:'পুরো পরিবারের জন্য পরিকল্পনা',c:'#0f5a46'}
+ pg:{img:'banners/pg.jpg',link:'',t:'আগে নিরাপত্তা',s:'ঝুঁকি থাকলে আগে নিরাপদ জায়গায় থাকুন',c:'#c0392b',ic:'shield,home'},
+ pr:{img:'banners/pr.jpg',link:'',t:'সম্পর্ক রক্ষায় রুকইয়াহ',s:'অভিযোগ নয়, দোয়া ও ধৈর্য',c:'#8e44ad',ic:'family,heart'},
+ pp:{img:'banners/pp.jpg',link:'',t:'প্রিয়জনের জন্য দোয়া',s:'অনুপস্থিত ভাইয়ের জন্য দোয়া কবুল হয়',c:'#2c3e8f',ic:'hands,family'},
+ pm:{img:'banners/pm.jpg',link:'',t:'আগে নিজের সুরক্ষা',s:'সকাল-সন্ধ্যার আমল নিয়মিত করুন',c:'#d35400',ic:'sunmoon,shield'},
+ pi:{img:'banners/pi.jpg',link:'',t:'অভিজ্ঞ রাকির পরামর্শ',s:'পুরো পরিবারের জন্য পরিকল্পনা',c:'#0f5a46',ic:'raqi,family'}
 }),
 
 sections:[
