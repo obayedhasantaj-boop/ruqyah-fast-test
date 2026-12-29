@@ -272,3 +272,6 @@ body.st0 .tabs,body.st0 .bar{display:none}
 .cmp .cr{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:6px 0}
 .cmp .cr:first-of-type{margin-top:6px}.cmp em{font-style:normal;white-space:nowrap}
 .cmp i{font-style:normal;font-size:14px;margin-left:6px}.cmp i.dn{color:#1e8a5a}.cmp i.up{color:#c0392b}
+.wa.sess{border-color:var(--grn);color:var(--grn);margin-top:10px;text-align:left;justify-content:flex-start}
+.wa.sess .ico{width:28px;height:28px;flex:none}.wa.sess span{display:flex;flex-direction:column}
+.wa.sess small{font-weight:400;font-size:14px;color:var(--soft)}

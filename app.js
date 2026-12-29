@@ -46,6 +46,7 @@ async function pinHash(ph,pin){const s=ph+':'+pin+':ruqyah-fast-test';
 const accGet=()=>{try{return JSON.parse(localStorage.getItem('ruqyah-acc')||'{}')}catch(e){return {}}};
 const accSet=a=>{try{localStorage.setItem('ruqyah-acc',JSON.stringify(a))}catch(e){}};
 // ---- ফলো-আপ: এই ফোনে টেস্টের ইতিহাস; ৭ ও ৩০ দিন পর "কেমন আছেন?" ----
+const SE=CONFIG.session||{},WD=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
 const FU=CONFIG.followup||{days:[7,30]},DAY=864e5,wantFU=HS.has('fu');
 const hkey=()=>'ruqyah-hist:'+P.phone;
 function histGet(){try{return JSON.parse(localStorage.getItem(hkey())||'[]')}catch(e){return []}}
@@ -367,7 +368,8 @@ function result(){
   ${CT.whatsapp?`<div class="cta"><h3>${esc(CT.title||'')}</h3>
    <a class="wa" target="_blank" rel="noopener" href="${wa(`আসসালামু আলাইকুম।${P.name?' আমি '+P.name+'।':''} আমি ${T.ask} দিয়েছি${ONLY()?', শুধু '+partName(ONLY()[0])+' যাচাই করেছি':''}। আমার ফলাফল:\n${R.map(r=>`${r.t}: ${bn(r.p)}%`).join('\n')}\n\nআমি এ বিষয়ে পরামর্শ চাই।`)}">${WA}<span>${esc(CT.talk||'')}</span></a>
    ${CT.webinar?`<a class="wa alt" target="_blank" rel="noopener" href="${wa(`আসসালামু আলাইকুম।${P.name?' আমি '+P.name+'।':''} আমি ফ্রি রুকইয়াহ ওয়েবিনারে যোগ দিতে চাই। অনুগ্রহ করে লিংকটি পাঠান।`)}">${WA}<span>${esc(CT.webinar)}</span></a>
-   <p>${esc(CT.webinarNote||'')}</p>`:''}</div>`:''}
+   <p>${esc(CT.webinarNote||'')}</p>`:''}
+   ${SE.show&&!A._danger&&T.name!=='critical'?`<a class="wa alt sess" href="session.html#pid=${encodeURIComponent(pid())}&test=${encodeURIComponent(T.ask)}">${ICO('chart')}<span>${esc(SE.button)}<small>প্রতি সপ্তাহে ${esc(WD[SE.day]||'')} ${esc(SE.time||'')} · এন্ট্রি ফি ${bn(SE.fee)} টাকা</small></span></a>`:''}</div>`:''}
   ${CM.label?`<div class="comm">${[['facebook','fb',FB],['whatsapp','wc',WA]].map(([k,c,ic])=>CM[k]?`<a class="cm ${c}" target="_blank" rel="noopener" href="${esc(CM[k])}">${ic}<span>${esc(CM.label)}<small>${k==='facebook'?'Facebook গ্রুপ':'WhatsApp কমিউনিটি'}</small></span></a>`:`<span class="cm ${c} off">${ic}<span>${esc(CM.label)}<small>${k==='facebook'?'Facebook গ্রুপ':'WhatsApp কমিউনিটি'} · শীঘ্রই আসছে</small></span></span>`).join('')}</div>`:''}
   ${unchk.length?`<div class="note warnbox"><b>আগে এগুলো যাচাই করে নিন:</b> ${unchk.map(esc).join('; ')}। সাধারণ কারণ বাদ দিলে ফলাফল বেশি নির্ভরযোগ্য হবে।</div>`:''}
   ${CONFIG.hideBars?'':`<div class="note"><b>কীভাবে বুঝবেন:</b> ০–২৪% কম, ২৫–৪৯% মাঝারি, ৫০–৭৪% বেশি, ৭৫%+ খুব বেশি।${ONLY()?'':' কয়েকটি ভাগে একসাথে বেশি এলে তা সাধারণ ব্যাপার — একাধিক সমস্যা একসাথে থাকতে পারে।'}</div>`}

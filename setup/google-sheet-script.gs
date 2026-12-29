@@ -17,9 +17,10 @@ const HEAD = {
   lead:     ['name', 'phone', 'test'],
   result:   ['pid', 'test', 'only', 'top', 'scores', 'name', 'phone', 'prev', 'qa', 'notes', 'info'],
   followup: ['pid', 'test', 'day', 'feel', 'raqi', 'name', 'phone'],
-  raqi:     ['pid', 'raqi', 'finding', 'findingText', 'level', 'note']
+  raqi:     ['pid', 'raqi', 'finding', 'findingText', 'level', 'note'],
+  session:  ['date', 'name', 'phone', 'who', 'method', 'from', 'trx', 'fee', 'pid', 'test']
 };
-const TXT_COLS = ['phone', 'pid', 'prev'];   // শূন্য দিয়ে শুরু নম্বর যেন না হারায়
+const TXT_COLS = ['phone', 'pid', 'prev', 'from'];   // শূন্য দিয়ে শুরু নম্বর যেন না হারায়
 
 function doPost(e) {
   if (!e || !e.parameter || e.parameter.key !== SECRET) return out('forbidden');
