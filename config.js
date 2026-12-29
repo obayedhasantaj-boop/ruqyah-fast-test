@@ -56,6 +56,7 @@ test:{name:'self',key:'ruqyah-test-v1',ask:'রুকইয়াহ সেল�
 // soon:true দিলে "শীঘ্রই" দেখাবে
 tests:[
  {name:'self',label:'সেলফ টেস্ট',c:'#0f5a46',desc:'নিজের শরীর ও মনের লক্ষণ',parts:['sihr','jinn','ayn','hasad','was'],link:'নিজের সমস্যা যাচাই করুন',href:'./'},
+ {name:'hijama',label:'হিজামা টেস্ট',c:'#a0522d',desc:'ব্যথা ও হিজামার উপযোগিতা · প্রসবের পর মায়েদের কোমর ব্যথা',href:'hijama.html'},
  {name:'child',label:'বেবি টেস্ট',c:'#d35400',desc:'শিশুর লক্ষণ · অভিভাবক উত্তর দেবেন',parts:['ayn','jinn','sihr'],href:'shishu.html',
   sub:[{name:'child0',label:'০–৩ বছর',icon:'baby0',href:'shishu-0.html'},{name:'child3',label:'৩–১০ বছর',icon:'baby3',href:'shishu-3.html'}]},
  {name:'critical',label:'ক্রিটিক্যাল পেশেন্ট',c:'#c0392b',desc:'রোগী নিজে উত্তর দিতে পারেন না · পরিবার উত্তর দেবেন',parts:['jinn','sihr','ayn'],href:'critical.html'},
@@ -72,18 +73,33 @@ tests:[
 // link: ব্যানারে চাপলে যে লিংকে যাবে ('' রাখলে কোথাও যাবে না)
 // t: বড় লেখা, s: ছোট লেখা, c: রঙ
 banners:{
- intro:{img:'banners/intro.jpg',link:'',t:'রুকইয়াহ শারইয়্যাহ',s:'কুরআন ও সুন্নাহর আলোকে সুরক্ষা ও চিকিৎসা',c:'#0f5a46'},
+ intro:{img:'banners/quran.jpg',link:'https://quran-shikkha.obayedhasantaj.workers.dev/',t:'নিজের রুকইয়াহ নিজে করুন',s:'৩০ দিনে শুদ্ধ করে কোরআন পড়া শিখুন',c:'#0f5a46'},
  sihr:{img:'banners/sihr.jpg',link:'',t:'জাদুর সমস্যায় সঠিক রুকইয়াহ',s:'অভিজ্ঞ রাকির তত্ত্বাবধানে চিকিৎসা',c:'#8e44ad'},
  jinn:{img:'banners/jinn.jpg',link:'',t:'জিনের ক্ষতি থেকে হেফাজত',s:'প্রতিদিনের মাসনুন আমল শিখুন',c:'#2c3e8f'},
  ayn:{img:'banners/ayn.jpg',link:'',t:'বদনজর থেকে বাঁচার উপায়',s:'সকাল-সন্ধ্যার জিকির নিয়মিত করুন',c:'#c0392b'},
  hasad:{img:'banners/hasad.jpg',link:'',t:'হাসাদ থেকে নিরাপদ থাকুন',s:'সূরা ফালাক ও নাস — সুরক্ষার ঢাল',c:'#d35400'},
  was:{img:'banners/was.jpg',link:'',t:'ওয়াসওয়াসা থেকে মুক্তি',s:'সঠিক জ্ঞান ও আমলে প্রশান্তি',c:'#16a085'},
- result:{img:'banners/result.jpg',link:'',t:'অভিজ্ঞ রাকির পরামর্শ নিন',s:'আপনার ফলাফল নিয়ে কথা বলুন',c:'#0f5a46'}
+ // link:'wa' দিলে চাপলে WhatsApp খুলবে (wa: মেসেজের লেখা)
+ result:{img:'banners/homeservice.jpg',link:'wa',wa:'আসসালামু আলাইকুম। রুকইয়াহ হোম সার্ভিস সম্পর্কে জানতে চাই।',t:'রুকইয়াহ হোম সার্ভিস',s:'আপনার বাসায় অভিজ্ঞ রাকি · বুক করতে চাপুন',c:'#0f5a46'}
 },
 
 // ---------- প্রশ্ন ----------
 // k: ভাগের কোড (বদলাবেন না), t: ভাগের নাম, c: ফলাফলের বারের রঙ
 // q: প্রশ্নের তালিকা — নতুন প্রশ্ন যোগ করতে একটা লাইন কপি করে লেখা বদলান
+// ---------- ফলাফল অনুযায়ী হিজামার পরামর্শ (শুধু সেলফ টেস্ট) ----------
+// ক: জাদু ৭৫%+ → হিজামা রুকইয়াহ · খ: ব্যথা ৫০%+ আর বাকি সব ৪০%-এর নিচে → সুন্নাহ হিজামা · গ: ব্যথা ৫০%+ আর অন্য সমস্যাও বেশি → রাকির পরামর্শে
+refer:function(x){
+ if(x.danger)return '';
+ const p=k=>(x.R.find(r=>r.k===k)||{}).p||0, sihr=p('sihr'), mx=Math.max(0,...x.R.map(r=>r.p));
+ const pa=[x.A.sihr2,x.A.sihr5].filter(v=>v!==undefined), pain=pa.length?Math.round(pa.reduce((a,b)=>a+(b||0),0)/(pa.length*2)*100):0;
+ let h='',t='';
+ if(sihr>=75){h='হিজামা রুকইয়াহ';t='আপনার ফলাফলে জাদুর লক্ষণ অনেক বেশি। জাদুর গাঢ় সমস্যায় রুকইয়াহর সাথে হিজামা নেওয়ার পরামর্শ দেওয়া হয়।'}
+ else if(pain>=50&&mx<40){h='সুন্নাহ হিজামা';t='আপনার ব্যথার লক্ষণ বেশি, অন্য সমস্যার লক্ষণ কম। ব্যথার জন্য সুন্নাহ হিজামা নিতে পারেন — আগে ডাক্তার দেখিয়ে ব্যথার কারণ জেনে নিন।'}
+ else if(pain>=50){h='রুকইয়াহ আগে, তারপর হিজামা';t='আপনার ব্যথাও আছে, অন্য সমস্যার লক্ষণও আছে। আগে নিয়মিত রুকইয়াহ শুরু করুন; রাকির পরামর্শে সাথে হিজামা নিন।'}
+ if(!h)return '';
+ return `<a class="refc" href="hijama.html#start"><div class="sest"><span class="refic"><svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 20h22l-2.5 17a5 5 0 0 1-5 4.3h-7a5 5 0 0 1-5-4.3Z"/><path d="M10 20h28"/><path d="M20 20v-6h8v6"/><path d="M24 14V8"/><path d="M21 8h6"/></svg></span><div><b>${h}</b><span>${t}</span></div></div><em>হিজামা টেস্ট →</em></a>`;
+},
+
 sections:[
 {k:'sihr',t:'জাদু (সিহর)',c:'#8e44ad',q:[
 'পরিবারে বা স্বামী-স্ত্রীর মধ্যে কারণ ছাড়াই হঠাৎ তীব্র ঘৃণা বা অশান্তি তৈরি হয়েছে?',

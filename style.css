@@ -288,3 +288,15 @@ body.hasapp .fab{bottom:calc(104px + env(safe-area-inset-bottom))}
 .fab .fabt b{display:block;font-size:15px;line-height:1.2}.fab .fabt small{display:block;font-size:13px;opacity:.9}
 .fab.open{background:#1fa855;transform:translateY(-10px);gap:10px;padding-right:18px}
 .fab.open .fabt{max-width:220px}
+/* হিজামা রেফারাল কার্ড */
+.refc{display:block;margin:12px 0 6px;padding:16px;border-radius:16px;text-decoration:none;color:#3b2414;background:#fbf1e8;border:2px solid #a0522d}
+.refc .refic{flex:none;color:#a0522d}.refc b{display:block;font-size:19px;color:#7a3d1c}.refc .sest span{color:#5b4636;font-size:15px;line-height:1.5}
+.refc em{display:block;text-align:center;font-style:normal;font-weight:700;background:#a0522d;color:#fff;border-radius:12px;padding:11px;margin-top:12px}
+/* হিজামা টেস্টের ফলাফল */
+.hjb{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;margin:10px 0}
+.hjb>svg{flex:none;margin:0 auto}.hjb>div{flex:1;min-width:200px}
+.hjz{list-style:none;padding:0;margin:0}.hjz li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line)}
+.hjz i{flex:none;width:14px;height:14px;border-radius:4px;margin-top:6px}
+.hjn{font-size:14px;color:var(--soft)}
+.hjm{background:#f6eefa;border-left:4px solid #8e44ad;border-radius:10px;padding:12px 14px;margin:12px 0;color:#2d1b36}
+.hjbk{padding:0;border:0;background:none}.hjbk em{margin-top:6px}

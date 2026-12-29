@@ -8,7 +8,7 @@ const PARTS={sihr:'জাদু',jinn:'জিন',ayn:'বদনজর',hasad:'�
 const ONLY=()=>Array.isArray(A._only)&&A._only.length?A._only:null;
 const scored=s=>!s.info&&!s.gate&&!s.side;
 const qv=s=>s.q.map((q,j)=>j).filter(j=>!ONLY()||!scored(s)||ONLY().includes(s.q[j].cat));
-const vis=s=>(!s.age||(Array.isArray(s.age)?s.age.includes(A._age):s.age===A._age))&&!(ONLY()&&s.side)&&!(ONLY()&&scored(s)&&!qv(s).length);
+const vis=s=>(!s.when||s.when(A))&&(!s.age||(Array.isArray(s.age)?s.age.includes(A._age):s.age===A._age))&&!(ONLY()&&s.side)&&!(ONLY()&&scored(s)&&!qv(s).length);
 const V=()=>S.filter(vis);
 const SCv=()=>S.filter(s=>scored(s)&&vis(s));
 const RES=CONFIG.results||S.filter(s=>!s.info&&!s.gate&&!s.side).map(s=>({k:s.k,t:s.t,c:s.c}));
@@ -78,7 +78,8 @@ function listen(id,btn){
 }
 
 // ---- আইকন (নিজস্ব আঁকা, ৪৮×৪৮) ----
-const I={
+const I={hijama:'<path d="M13 20h22l-2.5 17a5 5 0 0 1-5 4.3h-7a5 5 0 0 1-5-4.3Z"/><path d="M10 20h28"/><path d="M20 20v-6h8v6"/><path d="M24 14V8"/><path d="M21 8h6"/>',
+
 self:'<circle cx="24" cy="16" r="7"/><path d="M10 41c1.5-8 7-12.5 14-12.5S36.5 33 38 41"/>',
 child:'<circle cx="24" cy="26" r="13"/><path d="M24 13c-3.5-1.5-5 2-2.5 3.5"/><circle cx="19.5" cy="25" r="1.4" fill="currentColor"/><circle cx="28.5" cy="25" r="1.4" fill="currentColor"/><path d="M20 31c2.5 2.5 5.5 2.5 8 0"/>',
 baby0:'<path d="M21 5h6l1.5 6h-9z"/><rect x="16" y="11" width="16" height="4.5" rx="1.5"/><rect x="17" y="15.5" width="14" height="27" rx="4.5"/><path d="M17 24h5M17 30h5M17 36h5"/>',
@@ -206,7 +207,8 @@ const waLocal=()=>{const d=String(CT.whatsapp||'').replace(/\D/g,'');const l=d.s
 const wa=t=>'https://wa.me/'+String(CT.whatsapp).replace(/\D/g,'')+'?text='+encodeURIComponent((A._id?'রোগীর আইডি: '+A._id+'\n':'')+t);
 const WA='<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg>';
 function banner(k,big,stick){const a=AD[k];if(!a)return '';const tag=a.link?'a':'div';
-  return `<${tag} class="ad ${big?'adbig':''} ${stick?'stick':''}" ${a.link?`href="${esc(a.link)}" target="_blank" rel="noopener"`:''} style="--ac:${a.c}">
+  const href=a.link==='wa'?wa((a.wa||'আসসালামু আলাইকুম। '+a.t+' সম্পর্কে জানতে চাই।')+'\n(ব্যানার: '+(T.ask||'')+' · '+k+')'):a.link;
+  return `<${tag} class="ad ${big?'adbig':''} ${stick?'stick':''}" ${a.link?`href="${esc(href)}" target="_blank" rel="noopener"`:''} style="--ac:${a.c}">
   <div class="adph"><strong>${esc(a.t)}</strong><span>${esc(a.s)}</span></div>
   ${a.img?`<img src="${esc(a.img)}" alt="${esc(a.t)}">`:''}</${tag}>`}
 function bindAds(){card.querySelectorAll('.ad img').forEach(i=>{i.onerror=()=>i.remove();if(i.complete&&!i.naturalWidth)i.remove()})}
@@ -263,7 +265,7 @@ function infoSection(i){
   s.q.map((q,j)=>{const id=s.k+j,v=A[id]??'';
     const ch=q.type==='text'?`<textarea class="det" id="i-${id}" rows="2" placeholder="এখানে লিখুন">${esc(String(v))}</textarea>
       <button type="button" class="btn p nq2" data-id="${id}">পরের প্রশ্ন →</button>`:
-     `<div class="opts">`+(q.type==='ynd'?['হ্যাঁ','না','জানি না']:['হ্যাঁ','না']).map(o=>`<label><input type="radio" name="${id}" value="${o}" ${v===o?'checked':''}><span>${o}</span></label>`).join('')+`</div>
+     `<div class="opts">`+(Array.isArray(q.o)?q.o:q.type==='ynd'?['হ্যাঁ','না','জানি না']:['হ্যাঁ','না']).map(o=>`<label><input type="radio" name="${id}" value="${o}" ${v===o?'checked':''}><span>${o}</span></label>`).join('')+`</div>
       <button type="button" class="lnk skp" data-id="${id}">এড়িয়ে যান →</button>`;
     return `<div class="q iq" id="q-${id}">${q.h?`<h3 class="ih">${esc(q.h)}</h3>`:''}<p class="qt"><b>${bn(j+1)}.</b>${esc(q.q)}</p>${ch}</div>`}).join('')+
   `<div class="done hide" id="alldone">✓ এই ভাগের সব প্রশ্ন শেষ</div>
@@ -360,10 +362,11 @@ function result(){
   const prev=histGet().filter(x=>x.t===T.name&&x.pid!==pid()).pop();
   const cmpHTML=prev&&!CONFIG.hideBars?`<div class="note cmp"><b>আগের টেস্টের সাথে তুলনা</b> (${bn(new Date(prev.d).getDate())}/${bn(new Date(prev.d).getMonth()+1)}, আইডি ${esc(prev.pid)})`+R.filter(r=>prev.s[r.k]!==undefined).map(r=>{const a=prev.s[r.k],d=r.p-a;return `<div class="cr"><span>${r.t}</span><em>${bn(a)}% → ${bn(r.p)}% <i class="${d<0?'dn':d>0?'up':''}">${d<0?'▼ কমেছে':d>0?'▲ বেড়েছে':'একই'}</i></em></div>`}).join('')+'</div>':'';
   const planHTML=typeof CONFIG.plan==='function'?CONFIG.plan({R,top,A,danger:!!A._danger,bn,esc,docq:SCv().flatMap(s=>qv(s).filter(x=>s.q[x].doc&&A[s.k+x]>0).map(x=>s.q[x].q))}):'';
-  card.innerHTML=`<div class="rhead" style="--tc:${(CH.find(c=>c.name===T.name||(c.sub||[]).some(x=>x.name===T.name))||{}).c||'#0f5a46'}">${ICO(T.icon||T.name)}<div><small>ফলাফল</small><h2>${esc(T.ask)}</h2>${ONLY()?`<span class="onlyb">${ICO(ONLY()[0])}শুধু ${esc(partName(ONLY()[0]))} যাচাই</span>`:''}</div></div>`+banner('result',false,true)+cmpHTML+(A._danger&&GS?`<div class="danger"><h2>${esc(GS.gate.title||'')}</h2><p>${esc(GS.gate.text||'')}</p></div>`:'')+(typeof CONFIG.top==='function'?CONFIG.top({A}):'')+`<p class="pid">রোগীর আইডি: <b>${esc(pid())}</b><span>রাকির সাথে কথা বলার সময় এই নম্বরটি বলুন</span></p>
-  <div class="big"><strong>${bn(top.p)}%</strong><div>${top.p===0?'কোনো লক্ষণ মেলেনি':ONLY()?`<b>${top.t}</b>-এর লক্ষণ মিলেছে`:`সবচেয়ে বেশি লক্ষণ মিলেছে <b>${top.t}</b>-এর সাথে`}<br><span class="lv">মাত্রা: ${level(top.p)}</span></div></div>
+  card.innerHTML=`<div class="rhead" style="--tc:${(CH.find(c=>c.name===T.name||(c.sub||[]).some(x=>x.name===T.name))||{}).c||'#0f5a46'}">${ICO(T.icon||T.name)}<div><small>ফলাফল</small><h2>${esc(T.ask)}</h2>${ONLY()?`<span class="onlyb">${ICO(ONLY()[0])}শুধু ${esc(partName(ONLY()[0]))} যাচাই</span>`:''}</div></div>`+(A._danger?'':banner('result',false,true))+cmpHTML+(A._danger&&GS?`<div class="danger"><h2>${esc(GS.gate.title||'')}</h2><p>${esc(GS.gate.text||'')}</p></div>`:'')+(typeof CONFIG.top==='function'?CONFIG.top({A}):'')+`<p class="pid">রোগীর আইডি: <b>${esc(pid())}</b><span>রাকির সাথে কথা বলার সময় এই নম্বরটি বলুন</span></p>
+  <div class="big"><strong>${bn(top.p)}%</strong><div>${typeof CONFIG.bigText==='function'?CONFIG.bigText(top):top.p===0?'কোনো লক্ষণ মেলেনি':ONLY()?`<b>${top.t}</b>-এর লক্ষণ মিলেছে`:`সবচেয়ে বেশি লক্ষণ মিলেছে <b>${top.t}</b>-এর সাথে`}<br><span class="lv">মাত্রা: ${level(top.p)}</span></div></div>
   <div class="res">`+R.map(r=>`<div class="row"><div class="h"><span>${r.t}</span><em>${bn(r.p)}% · ${level(r.p)}</em></div><div class="meter"><i style="background:${r.c}" data-w="${r.p}"></i></div></div>`).join('')+`</div>
-  ${SE.show&&!A._danger&&T.name!=='critical'&&top.p>0?`<a class="sesc" href="session.html#pid=${encodeURIComponent(pid())}&test=${encodeURIComponent(T.ask)}"><div class="sest">${ICO('mind')}<div><b>${esc(SE.title)}</b><span>${esc(SE.button)}</span></div></div><div class="sech"><i>${ICO('info')}প্রতি ${esc(WD[SE.day]||'')} ${esc(SE.time||'')}</i><i>${ICO('phone')}অনলাইনে, ${esc(SE.platform||'')}</i><i>৳ এন্ট্রি ফি ${bn(SE.fee)} টাকা</i></div><em>সিট বুক করুন →</em></a>`:''}
+  ${SE.show&&!CONFIG.noSession&&!A._danger&&T.name!=='critical'&&top.p>0?`<a class="sesc" href="session.html#pid=${encodeURIComponent(pid())}&test=${encodeURIComponent(T.ask)}"><div class="sest">${ICO('mind')}<div><b>${esc(SE.title)}</b><span>${esc(SE.button)}</span></div></div><div class="sech"><i>${ICO('info')}প্রতি ${esc(WD[SE.day]||'')} ${esc(SE.time||'')}</i><i>${ICO('phone')}অনলাইনে, ${esc(SE.platform||'')}</i><i>৳ এন্ট্রি ফি ${bn(SE.fee)} টাকা</i></div><em>সিট বুক করুন →</em></a>`:''}
+  ${typeof CONFIG.refer==='function'?CONFIG.refer({R,A,bn,esc,danger:!!A._danger}):''}
   <div class="acts"><button type="button" class="act" id="dl">${ICO('download')}<span>ফলাফলের ছবি<small>ডাউনলোড করুন</small></span></button><button type="button" class="act" id="sh">${ICO('share')}<span>প্রশ্ন ও উত্তর<small>শেয়ার বা কপি করুন</small></span></button></div><p class="warn" id="wn" style="color:var(--grn)"></p>
   ${planHTML}
   ${S.filter(s=>s.side&&s.note&&vis(s)).map(s=>s.note({A,s,bn,esc,tests:CONFIG.tests||[]})).join('')}
@@ -374,7 +377,7 @@ function result(){
   ${CM.label?`<div class="comm">${[['facebook','fb',FB],['whatsapp','wc',WA]].map(([k,c,ic])=>CM[k]?`<a class="cm ${c}" target="_blank" rel="noopener" href="${esc(CM[k])}">${ic}<span>${esc(CM.label)}<small>${k==='facebook'?'Facebook গ্রুপ':'WhatsApp কমিউনিটি'}</small></span></a>`:`<span class="cm ${c} off">${ic}<span>${esc(CM.label)}<small>${k==='facebook'?'Facebook গ্রুপ':'WhatsApp কমিউনিটি'} · শীঘ্রই আসছে</small></span></span>`).join('')}</div>`:''}
   ${unchk.length?`<div class="note warnbox"><b>আগে এগুলো যাচাই করে নিন:</b> ${unchk.map(esc).join('; ')}। সাধারণ কারণ বাদ দিলে ফলাফল বেশি নির্ভরযোগ্য হবে।</div>`:''}
   ${CONFIG.hideBars?'':`<div class="note"><b>কীভাবে বুঝবেন:</b> ০–২৪% কম, ২৫–৪৯% মাঝারি, ৫০–৭৪% বেশি, ৭৫%+ খুব বেশি।${ONLY()?'':' কয়েকটি ভাগে একসাথে বেশি এলে তা সাধারণ ব্যাপার — একাধিক সমস্যা একসাথে থাকতে পারে।'}</div>`}
-  ${!CONFIG.hideBars&&!planHTML.includes('দোষী')?'<div class="note"><b>কাউকে সন্দেহ করবেন না:</b> কে করেছে বা কার নজর লেগেছে, তা এই টেস্ট বলে না। আন্দাজে কাউকে দোষারোপ করা গুনাহ — আল্লাহ বলেছেন, "তোমরা অধিক অনুমান থেকে বেঁচে থাকো" (সূরা হুজুরাত ১২)।</div>':''}
+  ${!CONFIG.hideBars&&!CONFIG.noBlame&&!planHTML.includes('দোষী')?'<div class="note"><b>কাউকে সন্দেহ করবেন না:</b> কে করেছে বা কার নজর লেগেছে, তা এই টেস্ট বলে না। আন্দাজে কাউকে দোষারোপ করা গুনাহ — আল্লাহ বলেছেন, "তোমরা অধিক অনুমান থেকে বেঁচে থাকো" (সূরা হুজুরাত ১২)।</div>':''}
   ${R.find(r=>r.k==='was')?.p>=50?'<div class="note"><b>ওয়াসওয়াসা বেশি এসেছে:</b> রুকইয়াহর পাশাপাশি একজন মানসিক স্বাস্থ্য বিশেষজ্ঞের পরামর্শ নেওয়া ভালো — এর চিকিৎসা আছে এবং তা কার্যকর।</div>':''}
   <div class="note"><b>মনে রাখবেন:</b> এটি প্রাথমিক ধারণা মাত্র, নিশ্চিত রোগনির্ণয় নয়। শারীরিক লক্ষণের জন্য ডাক্তার দেখান, আর সঠিক রুকইয়াহ পরামর্শের জন্য অভিজ্ঞ রাকির সাথে কথা বলুন।</div>
   <h3 class="oth">${ICO('grid')}অন্য টেস্ট</h3><div class="grid sm">${CH.filter(c=>!c.own&&!c.soon).map(c=>`<a class="tile" style="--tc:${c.c||'#0f5a46'}" href="${esc(c.href)}${c.sub?'':'#start'}">${ICO(c.icon||c.name)}<b>${esc(c.label)}</b></a>`).join('')}</div>
