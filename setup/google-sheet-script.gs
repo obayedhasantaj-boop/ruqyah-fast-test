@@ -18,7 +18,7 @@ const HEAD = {
   result:   ['pid', 'test', 'only', 'top', 'scores', 'name', 'phone', 'prev', 'qa', 'notes', 'info'],
   followup: ['pid', 'test', 'day', 'feel', 'raqi', 'name', 'phone'],
   raqi:     ['pid', 'raqi', 'finding', 'findingText', 'level', 'note'],
-  session:  ['date', 'name', 'phone', 'who', 'method', 'from', 'trx', 'fee', 'pid', 'test']
+  session:  ['date', 'name', 'phone', 'who', 'method', 'from', 'trx', 'code', 'fee', 'pid', 'test']
 };
 const TXT_COLS = ['phone', 'pid', 'prev', 'from'];   // শূন্য দিয়ে শুরু নম্বর যেন না হারায়
 

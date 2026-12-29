@@ -47,6 +47,12 @@ a.wab{display:block;text-align:center;margin-top:12px;min-height:52px;line-heigh
 .bk .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .bk button{width:auto;min-height:44px;margin:0;padding:0 16px;font-size:15px;background:#e2136e}
 .toast{color:var(--soft);font-size:15px;min-height:1.4em;margin:4px 0 0}
+.jc{margin:10px 0 4px}.jc .row{display:flex;gap:8px}
+.jc input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.06em}
+.jc input::placeholder{text-transform:none;letter-spacing:0;color:var(--soft)}
+.jc button{width:auto;margin:0;min-height:48px;padding:0 18px;font-size:16px}
+.jc small{display:block;margin-top:6px;line-height:1.5}
+.cdb{background:var(--chip);border-radius:12px;padding:12px 14px;margin-top:16px}
 a.cal{display:block;text-align:center;margin-top:10px;min-height:48px;line-height:48px;border-radius:14px;border:2px solid var(--grn);color:var(--grn);font-weight:700;text-decoration:none}
 .closed{background:var(--chip);border-radius:14px;padding:16px}
 </style>
@@ -59,9 +65,9 @@ a.cal{display:block;text-align:center;margin-top:10px;min-height:48px;line-heigh
 <h2>সেশনে যা হবে</h2>
 <ul class="agenda">
 <li><b>১০ মিনিট</b><span>রুকইয়াহর নিয়ম, নিয়ত ও প্রস্তুতি</span></li>
-<li><b>৩০ মিনিট</b><span>রাকির সাথে একসাথে রুকইয়াহর আয়াত ও দোয়া পড়া</span></li>
-<li><b>১৫ মিনিট</b><span>প্রশ্নোত্তর — নিজের সমস্যার কথা জিজ্ঞেস করুন</span></li>
-<li><b>শেষে</b><span>পরের এক সপ্তাহের আমলের তালিকা</span></li>
+<li><b>৩০ মিনিট</b><span>রুকইয়াহ সেশন</span></li>
+<li><b>১৫ মিনিট</b><span>প্রশ্নোত্তর ও নিজের সমস্যা যাচাই</span></li>
+<li><b>শেষে</b><span>এক সপ্তাহের করণীয়-বর্জনীয় চেকলিস্ট</span></li>
 </ul>
 
 <h2>কারা যোগ দিতে পারবেন</h2>
@@ -91,8 +97,9 @@ a.cal{display:block;text-align:center;margin-top:10px;min-height:48px;line-heigh
 <div class="ch"><label><input type="radio" name="who" value="পুরুষ"><span>পুরুষ</span></label><label><input type="radio" name="who" value="নারী"><span>নারী</span></label><label><input type="radio" name="who" value="শিশু (অভিভাবকসহ)"><span>শিশু (অভিভাবকসহ)</span></label></div>
 <label class="f" for="dt">কোন দিনের সেশন</label><select id="dt" name="date"></select>
 <input type="hidden" name="method" id="method" value="bKash">
-<label class="f" for="fr">যে bKash নম্বর থেকে পাঠিয়েছেন</label><input type="tel" id="fr" name="from" inputmode="tel" placeholder="01XXXXXXXXX" required>
-<label class="f" for="tx">ট্রানজ্যাকশন আইডি (TrxID)</label><input type="text" id="tx" name="trx" autocomplete="off" autocapitalize="characters" placeholder="যেমন 9L7A2B3C4D" required>
+<div id="paid"><label class="f" for="fr">যে bKash নম্বর থেকে পাঠিয়েছেন</label><input type="tel" id="fr" name="from" inputmode="tel" placeholder="01XXXXXXXXX">
+<label class="f" for="tx">ট্রানজ্যাকশন আইডি (TrxID)</label><input type="text" id="tx" name="trx" autocomplete="off" autocapitalize="characters" placeholder="যেমন 9L7A2B3C4D"></div>
+<input type="hidden" name="code" id="code"><div class="cdb" id="cdb" hidden></div>
 <label class="ok2"><input type="checkbox" id="agree"><span>ওপরের নিয়মগুলো পড়েছি। জরুরি লক্ষণ নেই, আর সেশনের সময় পাশে পরিবারের একজন থাকবেন।</span></label>
 <p class="warn" id="w"></p>
 <button type="submit">নিবন্ধন জমা দিন</button>
@@ -121,9 +128,17 @@ const soon=S.soon||[];
 const waL=t=>'https://wa.me/'+(CT.whatsapp||'')+'?text='+encodeURIComponent(t);
 const pay=document.getElementById('pay');
 pay.innerHTML=`<div class="pm"><button type="button" class="on">bKash<small>${S.bkashType||''} · চালু আছে</small></button>${soon.map(m=>`<button type="button" class="off" data-m="${m}">${m}<small>এখন চালু নেই</small></button>`).join('')}</div><p class="toast" id="toast"></p>`+
- (S.bkash?`<div class="bk"><div>bKash ${S.bkashType||''} নম্বর · <b>Send Money</b> করুন</div><div class="row"><span class="n">${S.bkash}</span><button type="button" id="cp">কপি করুন</button></div><div>পরিমাণ: <b>${bn(S.fee)} টাকা</b> (Send Money চার্জ আলাদা)</div></div>`
+ (S.bkash?`<div class="bk"><div>bKash ${S.bkashType||''} নম্বর · <b>Send Money</b> করুন</div><div class="row"><span class="n">${S.bkash}</span><button type="button" id="cp">কপি করুন</button></div><div>পরিমাণ: <b>${bn(S.fee)} টাকা</b> (Send Money চার্জ আলাদা)</div></div>
+ <div class="jc"><div class="row"><input type="text" id="jcode" autocomplete="off" placeholder="Join with code" aria-label="Join with code"><button type="button" id="jgo">Join</button></div>
+ <small>টাকা পাঠিয়েছেন কিন্তু TrxID খুঁজে পাচ্ছেন না? <a href="${waL('আসসালামু আলাইকুম। আমি গ্রুপ সেশনের এন্ট্রি ফি পাঠিয়েছি, কিন্তু TrxID খুঁজে পাচ্ছি না। যোগ দেওয়ার কোড পাঠাবেন?')}" target="_blank" rel="noopener">WhatsApp-এ কোড নিন</a>, তারপর এখানে কোড দিয়ে যুক্ত হন।</small></div>`
  :`<div class="pay">টাকা পাঠানোর নম্বর জানতে <a href="${waL('আসসালামু আলাইকুম। আমি লাইভ রুকইয়াহ গ্রুপ সেশনে যোগ দিতে চাই। এন্ট্রি ফি পাঠানোর নম্বর জানাবেন?')}" target="_blank" rel="noopener">WhatsApp করুন</a>।</div>`);
 pay.querySelectorAll('.off').forEach(b=>b.onclick=()=>{document.getElementById('toast').textContent=b.dataset.m+' এখন চালু নেই। আপাতত শুধু bKash-এ Send Money করে যোগ দিতে পারবেন।'});
+const jg=document.getElementById('jgo');if(jg)jg.onclick=()=>{const v=document.getElementById('jcode').value.trim().toUpperCase().replace(/\s/g,'');
+  if(v.length<4){document.getElementById('toast').textContent='কোডটি ঠিকমতো লিখুন।';return}
+  document.getElementById('code').value=v;document.getElementById('paid').hidden=true;const b=document.getElementById('cdb');b.hidden=false;
+  b.innerHTML='কোড <b>'+v+'</b> দিয়ে যুক্ত হচ্ছেন — TrxID লাগবে না। <a href="#" id="cdx">বাতিল</a>';
+  document.getElementById('cdx').onclick=e=>{e.preventDefault();document.getElementById('code').value='';document.getElementById('paid').hidden=false;b.hidden=true};
+  document.getElementById('nm').scrollIntoView({behavior:'smooth',block:'center'})};
 const cp=document.getElementById('cp');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(S.bkash);cp.textContent='কপি হয়েছে ✓'}catch(e){cp.textContent=S.bkash}};
 const H=new URLSearchParams(location.hash.slice(1));
 document.getElementById('pid').value=H.get('pid')||'';document.getElementById('test').value=H.get('test')||'';document.getElementById('fee').value=S.fee;
@@ -135,12 +150,13 @@ f.onsubmit=async e=>{e.preventDefault();w.textContent='';
   if(f.name.value.trim().length<2){w.textContent='নাম লিখুন।';return}
   if(!okPh(phone)){w.textContent='WhatsApp নম্বর ঠিকমতো লিখুন (01XXXXXXXXX)।';return}
   if(!f.who.value){w.textContent='কার জন্য সেশন, বাছুন।';return}
-  if(!okPh(from)){w.textContent='যে নম্বর থেকে টাকা পাঠিয়েছেন সেটি ঠিকমতো লিখুন।';return}
-  if(!/^[A-Z0-9]{8,12}$/.test(trx)){w.textContent='ট্রানজ্যাকশন আইডি ঠিকমতো লিখুন (৮–১২টি ইংরেজি অক্ষর ও সংখ্যা)।';return}
+  const code=f.code.value;
+  if(!code&&!okPh(from)){w.textContent='যে নম্বর থেকে টাকা পাঠিয়েছেন সেটি ঠিকমতো লিখুন।';return}
+  if(!code&&!/^[A-Z0-9]{8,12}$/.test(trx)){w.textContent='ট্রানজ্যাকশন আইডি ঠিকমতো লিখুন (৮–১২টি ইংরেজি অক্ষর ও সংখ্যা)।';return}
   if(!document.getElementById('agree').checked){w.textContent='নিয়মগুলো পড়ে টিক দিন।';return}
   f.phone.value=phone;f.from.value=from;f.trx.value=trx;
   try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})}catch(e){}
-  const msg=`আসসালামু আলাইকুম। আমি ${f.name.value.trim()}। ${f.date.value} তারিখের লাইভ রুকইয়াহ গ্রুপ সেশনে নিবন্ধন করেছি।\n${f.method.value}: ${from}\nTrxID: ${trx}${f.pid.value?'\nরোগীর আইডি: '+f.pid.value:''}`;
+  const msg=`আসসালামু আলাইকুম। আমি ${f.name.value.trim()}। ${f.date.value} তারিখের লাইভ রুকইয়াহ গ্রুপ সেশনে নিবন্ধন করেছি।${code?'\nকোড: '+code:'\n'+f.method.value+': '+from+'\nTrxID: '+trx}${f.pid.value?'\nরোগীর আইডি: '+f.pid.value:''}`;
   f.style.display='none';
   document.getElementById('done').innerHTML=`<div class="ok"><b>জাযাকাল্লাহু খাইরান, নিবন্ধন জমা হয়েছে।</b><br>টাকা মিলিয়ে দেখে সেশনের আগে WhatsApp-এ যোগ দেওয়ার লিংক পাঠানো হবে। দ্রুত নিশ্চিত হতে নিচের বোতামে চেপে মেসেজটি পাঠিয়ে দিন।<a class="wab" href="${waL(msg)}" target="_blank" rel="noopener">WhatsApp-এ জানিয়ে দিন</a><a class="cal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent((S.title||'রুকইয়াহ গ্রুপ সেশন')+' ('+(S.time||'')+')')}&dates=${f.date.selectedOptions[0].dataset.d}&details=${encodeURIComponent('যোগ দেওয়ার লিংক WhatsApp-এ পাঠানো হবে। পাশে পরিবারের একজন রাখবেন।')}">ক্যালেন্ডারে মনে করিয়ে দেওয়া যোগ করুন</a></div>`;
   window.scrollTo({top:document.getElementById('done').offsetTop-20,behavior:'smooth'})};
