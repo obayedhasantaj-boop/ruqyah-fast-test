@@ -239,6 +239,17 @@ function banner(k,big,stick){const a=AD[k];if(!a)return '';const tag=a.link?'a':
   ${ic.length?`<div class="adic">${ic.map((n,i)=>`<span class="i${i}">${bico(n)}</span>`).join('')}</div>`:''}
   <div class="adph">${a.k?`<small>${esc(a.k)}</small>`:''}<strong>${esc(a.t)}</strong><span>${esc(a.s)}</span>${a.btn?`<b class="adbtn">${esc(a.btn)}</b>`:''}</div>
   ${a.img?`<img src="${esc(a.img)}" alt="${esc(a.t)}">`:''}</${tag}>`}
+function pdfBox(R){
+  const M=CONFIG.pdf||{self:{all:'self-all',parts:{ayn:'nazar',hasad:'hasad',jinn:'jinn',sihr:'sihr',was:'was'}},child0:'baby',child3:'baby',critical:'critical',proxy:'absent',home:'home',career:'career',marriage:'marriage',biz:'business'};
+  const NM={nazar:'বদনজরের',hasad:'হাসাদের',jinn:'জিনের',sihr:'জাদুর',was:'ওয়াসওয়াসার','self-all':'সম্পূর্ণ',baby:'শিশুর',critical:'রোগীর',absent:'প্রিয়জনের',home:'ঘরের',career:'ক্যারিয়ারের',marriage:'বিয়ের',business:'ব্যবসার'};
+  const m=M[T.name];if(!m)return '';
+  const ic='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>';
+  const a=(f,label,sub,main)=>`<a class="pdfb ${main?'main':''}" href="ruqyah/${f}.pdf" download="${NM[f]}-রুকইয়াহ.pdf" target="_blank" rel="noopener">${ic}<span>${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</span></a>`;
+  let body='';
+  if(typeof m==='string')body=a(m,'রুকইয়াহ পিডিএফ ডাউনলোড','আয়াত, হাদিস ও দোয়া — শুধু আরবি',true);
+  else{const parts=R.filter(r=>m.parts[r.k]).sort((x,y)=>y.p-x.p);
+    body=parts.map((r,i)=>a(m.parts[r.k],NM[m.parts[r.k]]+' রুকইয়াহ','আপনার ফলাফল '+bn(r.p)+'%',i===0&&r.p>0)).join('')+a(m.all,'সবগুলো একসাথে','বদনজর → হাসাদ → জিন → জাদু → ওয়াসওয়াসা',false);}
+  return `<div class="pdfx"><h3>আপনার জন্য রুকইয়াহ</h3><p>প্রতিদিন একবার পড়ুন · আয়াত, হাদিস ও দোয়া · শুধু আরবি</p><div class="pdfl">${body}</div></div>`}
 function sponsor(){const P=CONFIG.sponsor||{};if(!P.show||!P.t)return '';
   const tel=P.phone?String(P.phone).replace(/[^\d+]/g,''):'';
   AD._sp={k:'বিজ্ঞাপন',t:P.t,s:(P.s||'')+(P.phone?(P.s?' · ':'')+P.phone:''),link:P.link||(tel?'tel:'+tel:''),img:P.img||'',c:P.c||'#34495e',ic:P.ic||'',btn:tel&&!P.link?'কল করুন':(P.link?'বিস্তারিত':'')};
@@ -398,6 +409,7 @@ function result(){
   <div class="big"><strong>${bn(top.p)}%</strong><div>${typeof CONFIG.bigText==='function'?CONFIG.bigText(top):top.p===0?'কোনো লক্ষণ মেলেনি':ONLY()?`<b>${top.t}</b>-এর লক্ষণ মিলেছে`:`সবচেয়ে বেশি লক্ষণ মিলেছে <b>${top.t}</b>-এর সাথে`}<br><span class="lv">মাত্রা: ${level(top.p)}</span></div></div>
   <div class="res">`+R.map(r=>`<div class="row"><div class="h"><span>${r.t}</span><em>${bn(r.p)}% · ${level(r.p)}</em></div><div class="meter"><i style="background:${r.c}" data-w="${r.p}"></i></div></div>`).join('')+`</div>
   ${SE.show&&!CONFIG.noSession&&!A._danger&&T.name!=='critical'&&top.p>0?`<a class="sesc" href="session.html#pid=${encodeURIComponent(pid())}&test=${encodeURIComponent(T.ask)}"><div class="sest">${ICO('mind')}<div><b>${esc(SE.title)}</b><span>${esc(SE.button)}</span></div></div><div class="sech"><i>${ICO('info')}${(()=>{const n=window.sessionDates&&window.sessionDates(1)[0];if(!n)return 'প্রতি '+esc(WD[SE.day]||'')+' '+esc(SE.time||'');const l=window.sessionLabel(n);return 'পরের সেশন: '+l.date+' · '+l.time})()}</i><i>${ICO('phone')}অনলাইনে, ${esc(SE.platform||'')}</i><i>৳ এন্ট্রি ফি ${bn(SE.fee)} টাকা</i></div><em>সিট বুক করুন →</em></a>`:''}
+  ${A._danger?'':pdfBox(R)}
   ${typeof CONFIG.refer==='function'?CONFIG.refer({R,A,bn,esc,danger:!!A._danger}):''}${A._danger?'':sponsor()}
   <div class="acts"><button type="button" class="act" id="dl">${ICO('download')}<span>ফলাফলের ছবি<small>ডাউনলোড করুন</small></span></button><button type="button" class="act" id="sh">${ICO('share')}<span>প্রশ্ন ও উত্তর<small>শেয়ার বা কপি করুন</small></span></button></div><p class="warn" id="wn" style="color:var(--grn)"></p>
   ${planHTML}
