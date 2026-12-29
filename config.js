@@ -57,10 +57,10 @@ test:{name:'self',key:'ruqyah-test-v1',ask:'রুকইয়াহ সেল�
 tests:[
  {name:'self',label:'সেলফ টেস্ট',c:'#0f5a46',desc:'নিজের শরীর ও মনের লক্ষণ',parts:['sihr','jinn','ayn','hasad','was'],link:'নিজের সমস্যা যাচাই করুন',href:'./'},
  {name:'hijama',label:'হিজামা টেস্ট',c:'#a0522d',desc:'ব্যথা ও হিজামার উপযোগিতা · প্রসবের পর মায়েদের কোমর ব্যথা',href:'hijama.html'},
+ {name:'mind',label:'মেন্টাল হেলথ',c:'#5b6b8c',desc:'বিষণ্ণতা ও উদ্বেগ যাচাই (PHQ-9, GAD-7)',href:'mon.html'},
  {name:'child',label:'বেবি টেস্ট',c:'#d35400',desc:'শিশুর লক্ষণ · অভিভাবক উত্তর দেবেন',parts:['ayn','jinn','sihr'],href:'shishu.html',
   sub:[{name:'child0',label:'০–৩ বছর',icon:'baby0',href:'shishu-0.html'},{name:'child3',label:'৩–১০ বছর',icon:'baby3',href:'shishu-3.html'}]},
  {name:'critical',label:'ক্রিটিক্যাল পেশেন্ট',c:'#c0392b',desc:'রোগী নিজে উত্তর দিতে পারেন না · পরিবার উত্তর দেবেন',parts:['jinn','sihr','ayn'],href:'critical.html'},
- {name:'mind',label:'মেন্টাল হেলথ',c:'#5b6b8c',desc:'বিষণ্ণতা ও উদ্বেগ যাচাই (PHQ-9, GAD-7)',href:'mon.html'},
  {name:'proxy',label:'অনুপস্থিত ব্যক্তি',c:'#2c3e8f',desc:'পরিবারের যিনি জানেন না বা মানতে রাজি নন · আপনি উত্তর দেবেন',parts:['sihr','jinn','ayn'],href:'poribar.html'},
  {name:'marriage',label:'ম্যারেজ টেস্ট',c:'#8e44ad',desc:'বিয়েতে বারবার বাধা বা দেরি',parts:['sihr','ayn','jinn'],href:'biye.html'},
  {name:'career',label:'ক্যারিয়ার টেস্ট',c:'#1f5f8b',desc:'চাকরি, পড়াশোনা বা বিদেশ যাওয়ায় বাধা',parts:['ayn','sihr','jinn'],href:'career.html'},

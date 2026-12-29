@@ -153,7 +153,7 @@ function intro(){
   ${COL.on?`<div class="who">${ICO('phone')}<span id="whoN"></span><button type="button" class="lnk" id="out">লগ আউট</button></div>`:''}
   <div id="fu"></div>
   <h2 class="chh">কোন টেস্ট করবেন?</h2>
-  <div class="grid">${CH.map((c,i)=>c.soon?`<div class="tile soon" aria-disabled="true">${ICO('soon')}<b>${esc(c.label)}</b><small>শীঘ্রই</small></div>`:`<button type="button" class="tile" data-i="${i}" style="--tc:${c.c||'#0f5a46'}">${ICO(c.icon||c.name)}<b>${esc(c.label)}</b></button>`).join('')}</div>
+  <div class="grid">${CH.map((c,i)=>c.soon?`<div class="tile soon" aria-disabled="true">${ICO('soon')}<b>${esc(c.label)}</b><small>শীঘ্রই</small></div>`:`<button type="button" class="tile" data-i="${i}" style="--tc:${c.c||'#0f5a46'}">${ICO(c.icon||c.name)}<b>${esc(c.label)}</b></button>`).join('')}<a class="tile" href="privacy.html" style="--tc:#5b6b65">${ICO('lock')}<b>প্রাইভেসি</b></a></div>
   </div><div id="sheet" class="sheet hide"></div>`;
   bindAds();
   const showB=()=>{const n=document.getElementById('whoN');if(n)n.textContent=(P.name?P.name+' · ':'')+P.phone;
