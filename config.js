@@ -170,3 +170,11 @@ sections:[
   return `<div class="plan"><h3>মনের অবস্থা</h3><p>আপনার উত্তরে ${d>=3?'বিষণ্ণতা':''}${d>=3&&g>=3?' ও ':''}${g>=3?'উদ্বেগ':''}-এর লক্ষণ আছে। রুকইয়াহ চালিয়ে যান, আর সুন্নাহ হিসেবে চিকিৎসাও নিন — বিস্তারিত যাচাইয়ের জন্য মেন্টাল হেলথ টেস্ট দিন।</p>${t?`<a class="other" href="${x.esc(t.href)}#start">মেন্টাল হেলথ টেস্ট দিন →</a>`:''}</div>`}}
 ]
 };
+
+// ---------- Google Sheet-এ পাঠানো (Make webhook) ----------
+// সাইটের প্রতিটি ফর্ম Netlify-র পাশাপাশি এই লিংকে যায়; Make সেটা Google Sheet-এ লেখে। খালি রাখলে বন্ধ।
+window.SHEET_HOOK='https://hook.eu1.make.com/9197tbalnpwkkixcnzawpyvoe7ekrfqp';
+window.toSheet=function(form,data){try{if(!window.SHEET_HOOK)return;
+ const F=['pid','name','phone','test','only','top','scores','qa','notes','info','prev','day','feel','raqi','finding','findingText','level','note','date','who','method','from','trx','code','fee'];
+ const o={form:form,time:new Date().toISOString()};F.forEach(k=>{const v=data&&data[k];o[k]=v==null?'':String(v)});
+ fetch(window.SHEET_HOOK,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(o).toString(),keepalive:true}).catch(()=>{})}catch(e){}};

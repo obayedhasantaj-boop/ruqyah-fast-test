@@ -155,6 +155,7 @@ f.onsubmit=async e=>{e.preventDefault();w.textContent='';
   if(!code&&!/^[A-Z0-9]{8,12}$/.test(trx)){w.textContent='ট্রানজ্যাকশন আইডি ঠিকমতো লিখুন (৮–১২টি ইংরেজি অক্ষর ও সংখ্যা)।';return}
   if(!document.getElementById('agree').checked){w.textContent='নিয়মগুলো পড়ে টিক দিন।';return}
   f.phone.value=phone;f.from.value=from;f.trx.value=trx;
+  if(window.toSheet)window.toSheet('session',Object.fromEntries(new FormData(f)));
   try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})}catch(e){}
   const msg=`আসসালামু আলাইকুম। আমি ${f.name.value.trim()}। ${f.date.value} তারিখের লাইভ রুকইয়াহ গ্রুপ সেশনে নিবন্ধন করেছি।${code?'\nকোড: '+code:'\n'+f.method.value+': '+from+'\nTrxID: '+trx}${f.pid.value?'\nরোগীর আইডি: '+f.pid.value:''}`;
   f.style.display='none';

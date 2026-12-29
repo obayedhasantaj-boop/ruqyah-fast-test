@@ -56,6 +56,7 @@ small{color:var(--soft)}
 </form>
 <div id="done"></div>
 </main>
+<script src="config.js"></script>
 <script>
 const f=document.getElementById('rf'),w=document.getElementById('w');
 try{document.getElementById('rq').value=localStorage.getItem('ruqyah-raqi')||''}catch(e){}
@@ -67,6 +68,7 @@ f.onsubmit=async e=>{e.preventDefault();w.textContent='';
   f.pid.value=pid;document.getElementById('fv').value=ch.map(c=>c.value).join(',');
   document.getElementById('ft').value=ch.map(c=>c.nextElementSibling.textContent).join(', ');
   try{localStorage.setItem('ruqyah-raqi',f.raqi.value.trim())}catch(e){}
+  if(window.toSheet)window.toSheet('raqi',Object.fromEntries(new FormData(f)));
   try{await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()})}catch(e){}
   document.getElementById('done').innerHTML='<div class="ok"><b>জাযাকাল্লাহু খাইরান।</b> আইডি '+pid+'-এর মতামত জমা হয়েছে।</div>';
   const rq=f.raqi.value;f.reset();f.raqi.value=rq;window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})};

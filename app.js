@@ -57,7 +57,7 @@ function fuDue(force){const now=Date.now(),days=[...FU.days].sort((a,b)=>b-a);
     if(force&&age>=3*DAY&&!Object.keys(x.fu).length)return {x,dd:Math.round(age/DAY)}}
   return null}
 async function uid(ph){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ph+':ruqyah-connect'));return 'u'+[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,24)}catch(e){return ''}}
-function send(form,data){try{fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':form,...data}).toString()}).catch(()=>{})}catch(e){}}
+function send(form,data){if(window.toSheet)window.toSheet(form,data);try{fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':form,...data}).toString()}).catch(()=>{})}catch(e){}}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=null,recId=null;
 function stopRec(){if(rec){try{rec.stop()}catch(e){}}}
