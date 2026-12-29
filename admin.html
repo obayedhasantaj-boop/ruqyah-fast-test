@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>অ্যাডমিন প্যানেল — Ruqyah Connect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.adm{max-width:760px;margin:auto;padding:0 max(4vw,12px) 120px}
+.adm .box{background:var(--paper);border-radius:16px;padding:18px clamp(14px,3vw,24px);margin:0 0 16px}
+.adm h2{font-size:20px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.adm .hint{color:var(--soft);font-size:14px;margin:0 0 12px}
+.fld{display:grid;gap:4px;margin:0 0 12px}
+.fld label{font-weight:600;font-size:15px}
+.fld small{color:var(--soft);font-size:13px}
+.fld input[type=text],.fld input[type=tel],.fld input[type=url],.fld input[type=number],.fld input[type=email]{font:inherit;font-size:16px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);width:100%}
+.fld input[type=color]{width:56px;height:38px;border:1.5px solid var(--line);border-radius:8px;background:none;padding:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.tg{display:flex;align-items:center;gap:10px;font-weight:600;margin:0 0 12px}
+.tg input{width:22px;height:22px;accent-color:var(--grn)}
+.img{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.img img{max-height:64px;max-width:200px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.img .b{font:inherit;font-size:14px;border:1.5px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer}
+.bn{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px}
+.bn>b{display:block;margin-bottom:8px;color:var(--grn)}
+.btn{font:600 17px "Hind Siliguri";border:0;border-radius:12px;padding:12px 22px;background:var(--grn);color:#fff;cursor:pointer}
+.btn:disabled{opacity:.5}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--paper);box-shadow:0 -6px 20px rgba(0,0,0,.2);padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:760px;margin:auto;display:flex;align-items:center;gap:12px;justify-content:space-between}
+.msg{font-size:15px;color:var(--soft)}
+.msg.ok{color:var(--grn);font-weight:600}.msg.err{color:#c0392b;font-weight:600}
+.login{max-width:440px}
+.who{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><h1>অ্যাডমিন প্যানেল</h1><p>সাইটের লোগো, ব্যানার, বিজ্ঞাপন, ফি ও নম্বর এখান থেকে বদলান</p></header>
+<main class="adm" style="margin-top:18px">
+
+<section id="login" class="box login hide">
+  <h2>লগইন</h2>
+  <p class="hint">অ্যাডমিন ইমেইল দিন। ইমেইলে একটা লগইন লিংক যাবে, সেটা চাপলে এই পেজে ফিরে আসবেন।</p>
+  <div class="fld"><label for="em">ইমেইল</label><input type="email" id="em" autocomplete="email" placeholder="you@gmail.com"></div>
+  <button class="btn" id="send">লগইন লিংক পাঠান</button>
+  <p class="msg" id="lmsg" style="margin-top:10px"></p>
+</section>
+
+<section id="deny" class="box hide">
+  <h2>প্রবেশাধিকার নেই</h2>
+  <p class="hint" id="dmsg"></p>
+  <button class="btn ghost" id="out2">লগআউট</button>
+</section>
+
+<div id="panel" class="hide">
+  <div class="box who"><span id="me"></span><button class="btn ghost" id="out" style="padding:6px 14px;font-size:14px">লগআউট</button></div>
+  <div id="form"></div>
+</div>
+</main>
+
+<div class="bar hide" id="bar"><div class="in"><span class="msg" id="smsg">ফাঁকা ঘর = আগের মতোই থাকবে</span><button class="btn" id="save">সংরক্ষণ করুন</button></div></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+const SB=window.SUPABASE, D=window.CONFIG||{};
+const sb=supabase.createClient(SB.url,SB.key);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data={};
+
+// ---------- ফর্মের গঠন ----------
+// path: data-র ভেতরের জায়গা · def: সাইটের বর্তমান ডিফল্ট (ঘরে ধূসর দেখাবে)
+const B=D.banners||{};
+const BN={intro:'হোম পেজের বড় ব্যানার',result:'ফলাফলের ব্যানার',sihr:'জাদু',jinn:'জিন',ayn:'বদনজর',hasad:'হাসাদ',was:'ওয়াসওয়াসা'};
+const G=[
+ {h:'লোগো ও শিরোনাম',hint:'লোগো সব পেজের ওপরে নামের পাশে দেখাবে। শিরোনাম শুধু হোম পেজে।',f:[
+   ['site.logo','লোগো','img'],
+   ['site.title','সাইটের নাম','text','রুকইয়াহ ফাস্ট টেস্ট'],
+   ['site.sub','নামের নিচের লাইন','text','নিজের, শিশুর, পরিবারের, ঘর ও ব্যবসার — রুকইয়াহ ও হিজামার ১০টি টেস্ট']]},
+ {h:'নিচের অ্যাপ বার',f:[
+   ['app.show','অ্যাপ বার দেখাবে','bool',D.app&&D.app.show],
+   ['app.icon','আইকন','img'],
+   ['app.name','নাম','text',D.app&&D.app.name],
+   ['app.text','ছোট লেখা','text',D.app&&D.app.text],
+   ['app.btn','বাটনের লেখা','text',D.app&&D.app.btn],
+   ['app.link','লিংক','url',D.app&&D.app.link]]},
+ {h:'ব্যানার',hint:'ছবি দিলে লেখার বদলে ছবি দেখাবে (হোম ১২০০×৫০০, বাকি ১২০০×৩০০)। লিংকে wa লিখলে চাপলে WhatsApp খুলবে।',banners:true},
+ {h:'বিজ্ঞাপন (স্পনসর)',hint:'অন্য প্রতিষ্ঠানের বিজ্ঞাপন — ফলাফল পেজে রাকির পরামর্শ কার্ডের নিচে দেখাবে। জরুরি অবস্থার ফলাফলে দেখাবে না।',f:[
+   ['sponsor.show','বিজ্ঞাপন দেখাবে','bool',false],
+   ['sponsor.img','ছবি (১২০০×৩০০)','img'],
+   ['sponsor.t','বড় লেখা','text','প্রতিষ্ঠানের নাম'],
+   ['sponsor.s','ছোট লেখা','text','কী সেবা দেন'],
+   ['sponsor.phone','ফোন নম্বর','tel','01XXXXXXXXX'],
+   ['sponsor.link','লিংক (না দিলে চাপলে কল যাবে)','url',''],
+   ['sponsor.c','রঙ','color','#34495e']]},
+ {h:'লাইভ রুকইয়াহ সেশন',f:[
+   ['session.show','নিবন্ধন চালু','bool',D.session&&D.session.show],
+   ['session.fee','ফি (টাকা)','number',D.session&&D.session.fee],
+   ['session.seats','আসন সংখ্যা','number',D.session&&D.session.seats],
+   ['session.time','সময়','text',D.session&&D.session.time],
+   ['session.bkash','বিকাশ নম্বর','tel',D.session&&D.session.bkash],
+   ['session.bkashType','বিকাশের ধরন','text',D.session&&D.session.bkashType],
+   ['session.button','বাটনের লেখা','text',D.session&&D.session.button]]},
+ {h:'যোগাযোগ ও কমিউনিটি',f:[
+   ['contact.whatsapp','WhatsApp নম্বর (৮৮০ দিয়ে শুরু)','tel',D.contact&&D.contact.whatsapp],
+   ['community.facebook','Facebook গ্রুপের লিংক','url',D.community&&D.community.facebook],
+   ['community.whatsapp','WhatsApp কমিউনিটির লিংক','url',D.community&&D.community.whatsapp]]}
+];
+Object.keys(BN).forEach(k=>{if(!B[k])delete BN[k]});
+
+const get=p=>p.split('.').reduce((o,k)=>o&&o[k],data);
+const set=(p,v)=>{const ks=p.split('.');let o=data;ks.slice(0,-1).forEach(k=>{if(typeof o[k]!=='object'||!o[k])o[k]={};o=o[k]});
+  if(v===''||v===null||v===undefined)delete o[ks.at(-1)];else o[ks.at(-1)]=v};
+const id=p=>'f_'+p.replace(/\./g,'__');
+
+function field([p,label,type,def]){
+  const v=get(p),i=id(p);
+  if(type==='bool'){const on=v===undefined?!!def:!!v;return `<label class="tg"><input type="checkbox" id="${i}" data-p="${p}" data-t="bool" ${on?'checked':''}>${esc(label)}</label>`}
+  if(type==='img')return `<div class="fld"><label>${esc(label)}</label><div class="img" id="${i}" data-p="${p}" data-t="img">
+    ${v?`<img src="${esc(v)}" alt="">`:'<small>কোনো ছবি নেই</small>'}
+    <label class="b">ছবি বাছুন<input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden data-up="${p}"></label>
+    ${v?`<button class="b" type="button" data-rm="${p}">সরান</button>`:''}</div><small>সর্বোচ্চ ২ MB</small></div>`;
+  if(type==='color')return `<div class="fld"><label for="${i}">${esc(label)}</label><input type="color" id="${i}" data-p="${p}" data-t="color" value="${esc(v||def||'#0f5a46')}"></div>`;
+  return `<div class="fld"><label for="${i}">${esc(label)}</label><input type="${type}" id="${i}" data-p="${p}" data-t="${type}" value="${esc(v??'')}" placeholder="${esc(def??'')}"></div>`;
+}
+function render(){
+  $('form').innerHTML=G.map(g=>`<section class="box"><h2>${esc(g.h)}</h2>${g.hint?`<p class="hint">${esc(g.hint)}</p>`:''}
+   ${g.banners?Object.keys(BN).map(k=>`<div class="bn"><b>${esc(BN[k])}</b>
+     ${field([`banners.${k}.img`,'ছবি','img'])}
+     ${field([`banners.${k}.t`,'বড় লেখা','text',B[k].t])}
+     ${field([`banners.${k}.s`,'ছোট লেখা','text',B[k].s])}
+     <div class="row2">${field([`banners.${k}.link`,'লিংক','text',B[k].link])}${field([`banners.${k}.c`,'রঙ','color',B[k].c])}</div></div>`).join('')
+    :g.f.map(field).join('')}</section>`).join('');
+  $('form').querySelectorAll('[data-up]').forEach(inp=>inp.onchange=()=>upload(inp.dataset.up,inp.files[0]));
+  $('form').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{set(b.dataset.rm,'');render();dirty()});
+  $('form').querySelectorAll('input[data-p]').forEach(x=>x.oninput=x.onchange=dirty);
+}
+let isDirty=false;function dirty(){isDirty=true;msg('পরিবর্তন সংরক্ষণ করা হয়নি','')}
+function collect(){
+  $('form').querySelectorAll('input[data-p]').forEach(x=>{const p=x.dataset.p,t=x.dataset.t;
+    if(t==='bool')set(p,x.checked);
+    else if(t==='number')set(p,x.value===''?'':Number(x.value));
+    else if(t==='color'){const def=(p.startsWith('banners.')?(B[p.split('.')[1]]||{}).c:'#34495e')||'';set(p,x.value.toLowerCase()===String(def).toLowerCase()&&!get(p)?'':x.value)}
+    else set(p,x.value.trim())});
+}
+function msg(t,c){const m=$('smsg');m.textContent=t;m.className='msg '+(c||'')}
+async function upload(p,file){
+  if(!file)return;if(file.size>2*1024*1024){msg('ছবি ২ MB-এর বেশি — ছোট করে দিন','err');return}
+  collect();msg('ছবি আপলোড হচ্ছে…','');
+  const ext=(file.name.split('.').pop()||'png').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const path=p.replace(/\./g,'-')+'-'+Date.now()+'.'+ext;
+  const {error}=await sb.storage.from('media').upload(path,file,{cacheControl:'31536000',upsert:false,contentType:file.type});
+  if(error){msg('আপলোড হয়নি: '+error.message,'err');return}
+  set(p,sb.storage.from('media').getPublicUrl(path).data.publicUrl);render();dirty();msg('ছবি আপলোড হয়েছে — এখন সংরক্ষণ চাপুন','ok');
+}
+$('save').onclick=async()=>{
+  collect();$('save').disabled=true;msg('সংরক্ষণ হচ্ছে…','');
+  const {data:{user}}=await sb.auth.getUser();
+  const {error,data:rows}=await sb.from('site_settings').update({data,updated_at:new Date().toISOString(),updated_by:user&&user.email}).eq('id',1).select('id');
+  $('save').disabled=false;
+  if(error||!rows||!rows.length){msg('সংরক্ষণ হয়নি'+(error?': '+error.message:' — অনুমতি নেই'),'err');return}
+  isDirty=false;try{localStorage.removeItem('rc-site-settings')}catch(e){}
+  msg('সংরক্ষণ হয়েছে ✓ সাইটে কয়েক সেকেন্ডে দেখাবে','ok');
+};
+addEventListener('beforeunload',e=>{if(isDirty){e.preventDefault();e.returnValue=''}});
+
+// ---------- লগইন ----------
+$('send').onclick=async()=>{
+  const em=$('em').value.trim();if(!/^\S+@\S+\.\S+$/.test(em)){$('lmsg').textContent='সঠিক ইমেইল দিন';return}
+  $('send').disabled=true;$('lmsg').textContent='পাঠানো হচ্ছে…';
+  const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
+  $('send').disabled=false;
+  $('lmsg').textContent=error?'পাঠানো যায়নি: '+error.message:'লিংক পাঠানো হয়েছে। ইমেইল খুলে লিংকে চাপুন (স্প্যাম ফোল্ডারও দেখুন)।';
+};
+const logout=async()=>{await sb.auth.signOut();location.reload()};
+$('out').onclick=logout;$('out2').onclick=logout;
+
+async function boot(){
+  const {data:{session}}=await sb.auth.getSession();
+  ['login','deny','panel','bar'].forEach(x=>$(x).classList.add('hide'));
+  if(!session){$('login').classList.remove('hide');return}
+  const {data:ok}=await sb.rpc('is_admin');
+  if(!ok){$('dmsg').textContent=session.user.email+' অ্যাডমিন তালিকায় নেই।';$('deny').classList.remove('hide');return}
+  const {data:row,error}=await sb.from('site_settings').select('data,updated_at,updated_by').eq('id',1).single();
+  if(error){$('dmsg').textContent='সেটিংস পড়া যায়নি: '+error.message;$('deny').classList.remove('hide');return}
+  data=row.data||{};
+  $('me').textContent=session.user.email+(row.updated_at?' · শেষ পরিবর্তন: '+new Date(row.updated_at).toLocaleString('bn-BD')+(row.updated_by?' ('+row.updated_by+')':''):'');
+  render();$('panel').classList.remove('hide');$('bar').classList.remove('hide');
+}
+sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT')boot()});
+boot();
+})();
+</script>
+</body>
+</html>

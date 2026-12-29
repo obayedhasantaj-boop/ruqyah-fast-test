@@ -1,5 +1,4 @@
-
-{
+(window.CFG_READY||Promise.resolve()).then(()=>{
 const S=CONFIG.sections;
 const T=Object.assign({name:'self',key:'ruqyah-test-v1',ask:'রুকইয়াহ সেলফ-টেস্ট'},CONFIG.test||{});
 S.forEach(s=>{s.q=s.q.map(x=>typeof x==='string'?{q:x}:x);s.q.forEach(x=>{if(!x.cat)x.cat=s.k})});
@@ -240,6 +239,10 @@ function banner(k,big,stick){const a=AD[k];if(!a)return '';const tag=a.link?'a':
   ${ic.length?`<div class="adic">${ic.map((n,i)=>`<span class="i${i}">${bico(n)}</span>`).join('')}</div>`:''}
   <div class="adph">${a.k?`<small>${esc(a.k)}</small>`:''}<strong>${esc(a.t)}</strong><span>${esc(a.s)}</span>${a.btn?`<b class="adbtn">${esc(a.btn)}</b>`:''}</div>
   ${a.img?`<img src="${esc(a.img)}" alt="${esc(a.t)}">`:''}</${tag}>`}
+function sponsor(){const P=CONFIG.sponsor||{};if(!P.show||!P.t)return '';
+  const tel=P.phone?String(P.phone).replace(/[^\d+]/g,''):'';
+  AD._sp={k:'বিজ্ঞাপন',t:P.t,s:(P.s||'')+(P.phone?(P.s?' · ':'')+P.phone:''),link:P.link||(tel?'tel:'+tel:''),img:P.img||'',c:P.c||'#34495e',ic:P.ic||'',btn:tel&&!P.link?'কল করুন':(P.link?'বিস্তারিত':'')};
+  return banner('_sp')}
 function bindAds(){card.querySelectorAll('.ad img').forEach(i=>{i.onerror=()=>i.remove();if(i.complete&&!i.naturalWidth)i.remove()})}
 const IC={ok:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>',pen:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
 mic:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg>'};
@@ -395,7 +398,7 @@ function result(){
   <div class="big"><strong>${bn(top.p)}%</strong><div>${typeof CONFIG.bigText==='function'?CONFIG.bigText(top):top.p===0?'কোনো লক্ষণ মেলেনি':ONLY()?`<b>${top.t}</b>-এর লক্ষণ মিলেছে`:`সবচেয়ে বেশি লক্ষণ মিলেছে <b>${top.t}</b>-এর সাথে`}<br><span class="lv">মাত্রা: ${level(top.p)}</span></div></div>
   <div class="res">`+R.map(r=>`<div class="row"><div class="h"><span>${r.t}</span><em>${bn(r.p)}% · ${level(r.p)}</em></div><div class="meter"><i style="background:${r.c}" data-w="${r.p}"></i></div></div>`).join('')+`</div>
   ${SE.show&&!CONFIG.noSession&&!A._danger&&T.name!=='critical'&&top.p>0?`<a class="sesc" href="session.html#pid=${encodeURIComponent(pid())}&test=${encodeURIComponent(T.ask)}"><div class="sest">${ICO('mind')}<div><b>${esc(SE.title)}</b><span>${esc(SE.button)}</span></div></div><div class="sech"><i>${ICO('info')}${(()=>{const n=window.sessionDates&&window.sessionDates(1)[0];if(!n)return 'প্রতি '+esc(WD[SE.day]||'')+' '+esc(SE.time||'');const l=window.sessionLabel(n);return 'পরের সেশন: '+l.date+' · '+l.time})()}</i><i>${ICO('phone')}অনলাইনে, ${esc(SE.platform||'')}</i><i>৳ এন্ট্রি ফি ${bn(SE.fee)} টাকা</i></div><em>সিট বুক করুন →</em></a>`:''}
-  ${typeof CONFIG.refer==='function'?CONFIG.refer({R,A,bn,esc,danger:!!A._danger}):''}
+  ${typeof CONFIG.refer==='function'?CONFIG.refer({R,A,bn,esc,danger:!!A._danger}):''}${A._danger?'':sponsor()}
   <div class="acts"><button type="button" class="act" id="dl">${ICO('download')}<span>ফলাফলের ছবি<small>ডাউনলোড করুন</small></span></button><button type="button" class="act" id="sh">${ICO('share')}<span>প্রশ্ন ও উত্তর<small>শেয়ার বা কপি করুন</small></span></button></div><p class="warn" id="wn" style="color:var(--grn)"></p>
   ${planHTML}
   ${S.filter(s=>s.side&&s.note&&vis(s)).map(s=>s.note({A,s,bn,esc,tests:CONFIG.tests||[]})).join('')}
@@ -513,4 +516,4 @@ function fab(){if(!CT.whatsapp||CT.fab===false)return;const b=document.createEle
   document.addEventListener('click',e=>{if(!b.contains(e.target))b.classList.remove('open')})}
 fab();
 go(step);
-}
+});

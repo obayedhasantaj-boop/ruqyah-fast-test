@@ -196,3 +196,24 @@ window.sessionLabel=function(x){const bn=n=>String(n).replace(/\d/g,c=>'০১�
 // ---------- Supabase (অ্যাডমিন প্যানেল ও রাকি সিস্টেম) ----------
 // publishable key ব্রাউজারে রাখা নিরাপদ; secret key কখনো এখানে রাখবেন না
 window.SUPABASE={url:'https://vishfzjfwecldqahygzg.supabase.co',key:'sb_publishable_VinhMUSWZ_wpq7i4kw5mCQ_LBBl0iGl'};
+
+// অ্যাডমিন প্যানেল থেকে বদলানো সেটিংস (Supabase) — আগে ক্যাশ, তারপর সর্বশেষ কপি
+(function(){
+  const SB=window.SUPABASE||{},LK='rc-site-settings';
+  const po=o=>o&&typeof o==='object'&&!Array.isArray(o);
+  const mg=(t,s)=>{for(const k in s){const v=s[k];if(v===''||v==null)continue;if(po(v)&&po(t[k]))mg(t[k],v);else if(po(v))t[k]=mg({},v);else t[k]=v}return t};
+  const apply=d=>{if(!po(d))return;const C=window.CONFIG;if(!C)return;
+    ['app','session','contact','community','sponsor'].forEach(k=>{if(po(d[k]))C[k]=mg(C[k]||{},d[k])});
+    if(po(d.banners)&&C.banners)for(const k in d.banners)if(C.banners[k])mg(C.banners[k],d.banners[k]);
+    if(po(d.site))C.site=mg(C.site||{},d.site)};
+  const head=()=>{const S=(window.CONFIG||{}).site||{},h=document.querySelector('.top h1');if(!h)return;
+    const home=/(^|\/)(index\.html)?$/.test(location.pathname);
+    if(home&&S.title)h.textContent=S.title;
+    if(home&&S.sub){const p=document.querySelector('.top p');if(p)p.textContent=S.sub}
+    if(S.logo&&!document.querySelector('.top .sitelogo')){const i=new Image();i.className='sitelogo';i.alt='';i.src=S.logo;i.onerror=()=>i.remove();h.prepend(i)}};
+  let cached=null;try{cached=JSON.parse(localStorage.getItem(LK)||'null')}catch(e){}
+  const fresh=SB.url?fetch(SB.url+'/rest/v1/site_settings?id=eq.1&select=data',{headers:{apikey:SB.key,Authorization:'Bearer '+SB.key}})
+    .then(r=>r.ok?r.json():null).then(j=>{const d=j&&j[0]&&j[0].data;if(d){try{localStorage.setItem(LK,JSON.stringify(d))}catch(e){}}return d}).catch(()=>null):Promise.resolve(null);
+  const wait=ms=>new Promise(r=>setTimeout(()=>r(undefined),ms));
+  window.CFG_READY=Promise.race([fresh,wait(cached?700:2000)]).then(d=>{apply(d===undefined||d===null?cached:d);head()});
+})();

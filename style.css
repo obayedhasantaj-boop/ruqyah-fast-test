@@ -318,3 +318,5 @@ body.hasapp .fab{bottom:calc(104px + env(safe-area-inset-bottom))}
 .ad.quranad .adic span{border-color:rgba(243,213,138,.55);background:rgba(243,213,138,.12)}
 .ad.quranad .adic .i1{background:#5a1420}
 .appic img[src*="quran-icon"]{border-radius:50%;background:none}
+
+.top h1 .sitelogo{height:1.15em;width:auto;vertical-align:-.2em;margin-right:.35em;border-radius:8px}
